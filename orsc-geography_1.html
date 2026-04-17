@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ORSC Geography — Roles & Structure Study Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f0e0c;
+  --bg-card: #1a1816;
+  --bg-card-hover: #211f1b;
+  --gold: #c9a96e;
+  --gold-dim: #8a7448;
+  --cream: #e8dcc8;
+  --cream-dim: #9e9484;
+  --text: #d4cabb;
+  --text-dim: #7a7264;
+  --border: #2e2a24;
+  --branch1: #c9a96e; /* Lands Work */
+  --branch2: #7ba6c4; /* Role Theory */
+  --branch3: #8fbf7f; /* Outer Roles */
+  --branch4: #c47ba6; /* Inner Roles */
+  --branch5: #c4917b; /* Secret Roles */
+  --branch6: #9b7bc4; /* Ghost Roles */
+  --branch7: #7bc4b8; /* System Viz */
+  --font-heading: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'DM Sans', -apple-system, sans-serif;
+  --radius: 6px;
+  --shadow: 0 2px 12px rgba(0,0,0,0.4);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.65;
+}
+h1,h2,h3,h4,h5 { font-family: var(--font-heading); color: var(--cream); font-weight: 600; }
+h1 { font-size: 2.4rem; letter-spacing: 0.02em; }
+h2 { font-size: 1.8rem; margin-bottom: 0.5em; }
+h3 { font-size: 1.35rem; margin-bottom: 0.4em; }
+h4 { font-size: 1.1rem; }
+a { color: var(--gold); text-decoration: none; }
+a:hover { color: var(--cream); }
+
+/* === NAV === */
+.topnav {
+  position: sticky; top: 0; z-index: 1000;
+  background: rgba(15,14,12,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 24px; height: 60px;
+}
+.topnav .logo { font-family: var(--font-heading); font-size: 1.15rem; color: var(--gold); font-weight: 600; white-space: nowrap; }
+.topnav .logo span { color: var(--cream-dim); font-weight: 400; }
+.nav-pills { display: flex; gap: 4px; }
+.nav-pills a {
+  padding: 8px 18px; border-radius: 30px; font-size: 13px; font-weight: 500;
+  color: var(--cream-dim); transition: all 0.25s;
+  border: 1px solid transparent;
+}
+.nav-pills a:hover, .nav-pills a.active { color: var(--gold); border-color: var(--gold-dim); background: rgba(201,169,110,0.08); }
+.search-box {
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: 30px;
+  padding: 7px 14px; color: var(--text); font-size: 13px; font-family: var(--font-body);
+  width: 200px; outline: none; transition: border-color 0.2s;
+}
+.search-box:focus { border-color: var(--gold-dim); }
+
+/* === SECTIONS === */
+.pillar { display: none; padding: 40px 24px 80px; max-width: 1200px; margin: 0 auto; }
+.pillar.active { display: block; }
+.section-intro { max-width: 800px; margin: 0 auto 40px; text-align: center; }
+.section-intro h1 { margin-bottom: 12px; }
+.section-intro p { color: var(--cream-dim); font-size: 1.05rem; }
+
+/* === MIND MAP === */
+.mindmap-container { margin: 40px auto; max-width: 1100px; }
+.mindmap-svg { width: 100%; height: auto; }
+.mindmap-center { cursor: pointer; }
+.mindmap-branch { cursor: pointer; transition: opacity 0.2s; }
+.mindmap-branch:hover { opacity: 0.85; }
+
+/* === CONTEXT BOX === */
+.context-box {
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 32px; margin: 32px auto; max-width: 860px;
+}
+.context-box h3 { color: var(--gold); margin-bottom: 12px; }
+.context-box p { margin-bottom: 12px; }
+.context-box .elevator { 
+  border-left: 3px solid var(--gold); padding-left: 16px; margin-top: 16px;
+  font-style: italic; color: var(--cream); font-family: var(--font-heading); font-size: 1.1rem; line-height: 1.7;
+}
+
+/* === CARDS GRID === */
+.cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 20px; margin-top: 24px; }
+
+/* === CONCEPT CARD === */
+.concept-card {
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+  overflow: hidden; transition: border-color 0.25s, transform 0.2s;
+}
+.concept-card:hover { border-color: var(--gold-dim); transform: translateY(-2px); }
+.concept-card .card-header {
+  padding: 16px 20px; display: flex; align-items: center; gap: 10px; cursor: pointer;
+  border-bottom: 1px solid var(--border);
+}
+.concept-card .card-header .icon { font-size: 18px; }
+.concept-card .card-header .branch-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.concept-card .card-header h4 { flex: 1; font-size: 1rem; color: var(--cream); }
+.concept-card .card-header .toggle { color: var(--cream-dim); font-size: 18px; transition: transform 0.3s; }
+.concept-card.open .card-header .toggle { transform: rotate(180deg); }
+.concept-card .card-body { padding: 0 20px; max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.3s; }
+.concept-card.open .card-body { max-height: 600px; padding: 16px 20px; }
+.card-body .field { margin-bottom: 12px; }
+.card-body .field-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gold); font-weight: 700; margin-bottom: 3px; }
+.card-body .field p { font-size: 14px; }
+
+/* === EXERCISE CARD === */
+.exercise-card {
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+  overflow: hidden; transition: border-color 0.25s;
+}
+.exercise-card:hover { border-color: var(--gold-dim); }
+.exercise-card .ex-header {
+  padding: 16px 20px; cursor: pointer; display: flex; align-items: flex-start; gap: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.exercise-card .ex-header .icon { font-size: 20px; margin-top: 2px; }
+.exercise-card .ex-header .ex-meta { flex: 1; }
+.exercise-card .ex-header h4 { color: var(--cream); font-size: 1.05rem; margin-bottom: 4px; }
+.exercise-card .ex-header .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.exercise-card .ex-header .tags span {
+  font-size: 11px; padding: 2px 8px; border-radius: 12px;
+  border: 1px solid var(--border); color: var(--cream-dim);
+}
+.exercise-card .ex-header .toggle { color: var(--cream-dim); font-size: 18px; transition: transform 0.3s; margin-top: 4px; }
+.exercise-card.open .ex-header .toggle { transform: rotate(180deg); }
+.exercise-card .ex-body { padding: 0 20px; max-height: 0; overflow: hidden; transition: max-height 0.5s ease, padding 0.3s; }
+.exercise-card.open .ex-body { max-height: 5000px; padding: 16px 20px 24px; }
+.ex-visual {
+  margin: 16px 0; padding: 16px; border-radius: var(--radius);
+  background: rgba(201,169,110,0.04); border: 1px solid rgba(201,169,110,0.12);
+  text-align: center; overflow-x: auto;
+}
+.ex-visual svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+.ex-visual-label {
+  font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--gold-dim); margin-bottom: 10px; font-weight: 700;
+}
+.ex-body .ex-section { margin-bottom: 14px; }
+.ex-body .ex-section-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gold); font-weight: 700; margin-bottom: 4px; }
+.ex-body ol { padding-left: 20px; }
+.ex-body ol li { margin-bottom: 6px; font-size: 14px; }
+.ex-body .tip-box {
+  background: rgba(201,169,110,0.06); border: 1px solid rgba(201,169,110,0.15);
+  border-radius: var(--radius); padding: 12px 16px; margin-top: 10px; font-size: 13px;
+}
+.difficulty-tag {
+  display: inline-block; font-size: 11px; padding: 2px 10px; border-radius: 12px;
+  font-weight: 700; letter-spacing: 0.04em;
+}
+.difficulty-tag.foundational { background: rgba(139,195,127,0.15); color: #8fc37f; border: 1px solid rgba(139,195,127,0.3); }
+.difficulty-tag.intermediate { background: rgba(201,169,110,0.15); color: var(--gold); border: 1px solid rgba(201,169,110,0.3); }
+.difficulty-tag.advanced { background: rgba(196,123,166,0.15); color: #c47ba6; border: 1px solid rgba(196,123,166,0.3); }
+
+/* === FILTER BAR === */
+.filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; align-items: center; }
+.filter-bar label { font-size: 12px; color: var(--cream-dim); text-transform: uppercase; letter-spacing: 0.06em; margin-right: 4px; }
+.filter-btn {
+  padding: 5px 14px; border-radius: 20px; font-size: 12px; font-family: var(--font-body);
+  background: transparent; border: 1px solid var(--border); color: var(--cream-dim);
+  cursor: pointer; transition: all 0.2s;
+}
+.filter-btn:hover { border-color: var(--gold-dim); color: var(--gold); }
+.filter-btn.active { background: rgba(201,169,110,0.12); border-color: var(--gold); color: var(--gold); }
+
+/* === BRANCH BADGE === */
+.branch-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11px; padding: 2px 10px; border-radius: 12px;
+}
+
+/* === UTILITIES === */
+.mt-8 { margin-top: 8px; } .mt-16 { margin-top: 16px; } .mt-24 { margin-top: 24px; } .mt-40 { margin-top: 40px; }
+.mb-24 { margin-bottom: 24px; }
+.hidden { display: none !important; }
+.divider { height: 1px; background: var(--border); margin: 40px 0; }
+
+/* === RESPONSIVE === */
+@media (max-width: 768px) {
+  .topnav { flex-wrap: wrap; height: auto; padding: 10px 16px; gap: 8px; }
+  .nav-pills a { padding: 6px 12px; font-size: 12px; }
+  .search-box { width: 100%; order: 3; }
+  .cards-grid { grid-template-columns: 1fr; }
+  h1 { font-size: 1.8rem; }
+  .pillar { padding: 24px 16px 60px; }
+  .mindmap-container { overflow-x: auto; }
+}
+</style>
+</head>
+<body>
+
+<!-- ====== TOP NAV ====== -->
+<nav class="topnav">
+  <div class="logo">ORSC Geography <span>· Roles &amp; Structure</span></div>
+  <div class="nav-pills">
+    <a href="#" class="active" data-pillar="pillar1">Big Picture</a>
+    <a href="#" data-pillar="pillar2">Concepts</a>
+    <a href="#" data-pillar="pillar3">Application Lab</a>
+  </div>
+  <input type="text" class="search-box" placeholder="Search concepts & exercises…" id="globalSearch">
+</nav>
+
+<!-- ============================================================ -->
+<!-- PILLAR 1 — BIG PICTURE                                       -->
+<!-- ============================================================ -->
+<section class="pillar active" id="pillar1">
+  <div class="section-intro">
+    <h1>The System at a Glance</h1>
+    <p>ORSC Geography maps the structural landscape of relationship systems — the agreements, roles, and hidden forces that shape how people live and work together.</p>
+  </div>
+
+  <!-- MIND MAP (SVG) -->
+  <div class="mindmap-container">
+    <svg viewBox="0 0 1100 700" class="mindmap-svg" xmlns="http://www.w3.org/2000/svg">
+      <!-- connections -->
+      <line x1="550" y1="350" x2="250" y2="140" stroke="#c9a96e" stroke-width="2" opacity="0.35"/>
+      <line x1="550" y1="350" x2="850" y2="140" stroke="#7ba6c4" stroke-width="2" opacity="0.35"/>
+      <line x1="550" y1="350" x2="150" y2="380" stroke="#8fbf7f" stroke-width="2" opacity="0.35"/>
+      <line x1="550" y1="350" x2="950" y2="380" stroke="#c47ba6" stroke-width="2" opacity="0.35"/>
+      <line x1="550" y1="350" x2="250" y2="580" stroke="#c4917b" stroke-width="2" opacity="0.35"/>
+      <line x1="550" y1="350" x2="850" y2="580" stroke="#9b7bc4" stroke-width="2" opacity="0.35"/>
+      <line x1="550" y1="350" x2="550" y2="620" stroke="#7bc4b8" stroke-width="2" opacity="0.35"/>
+
+      <!-- center -->
+      <circle cx="550" cy="350" r="72" fill="#1a1816" stroke="#c9a96e" stroke-width="2.5"/>
+      <text x="550" y="340" text-anchor="middle" fill="#c9a96e" font-family="Cormorant Garamond, serif" font-size="17" font-weight="600">Relationship</text>
+      <text x="550" y="365" text-anchor="middle" fill="#c9a96e" font-family="Cormorant Garamond, serif" font-size="17" font-weight="600">Geography</text>
+      <text x="550" y="388" text-anchor="middle" fill="#7a7264" font-family="DM Sans, sans-serif" font-size="10">Structures · Roles · Diversity</text>
+
+      <!-- Branch 1: Lands Work -->
+      <circle cx="250" cy="140" r="56" fill="#1a1816" stroke="#c9a96e" stroke-width="1.8"/>
+      <text x="250" y="132" text-anchor="middle" fill="#c9a96e" font-family="Cormorant Garamond, serif" font-size="14" font-weight="600">Lands Work</text>
+      <text x="250" y="150" text-anchor="middle" fill="#9e9484" font-family="DM Sans, sans-serif" font-size="9">Deep Democracy</text>
+      <text x="250" y="163" text-anchor="middle" fill="#9e9484" font-family="DM Sans, sans-serif" font-size="9">IDIC · Diversity</text>
+
+      <!-- Branch 2: Role Theory -->
+      <circle cx="850" cy="140" r="56" fill="#1a1816" stroke="#7ba6c4" stroke-width="1.8"/>
+      <text x="850" y="132" text-anchor="middle" fill="#7ba6c4" font-family="Cormorant Garamond, serif" font-size="14" font-weight="600">Role Theory</text>
+      <text x="850" y="150" text-anchor="middle" fill="#9e9484" font-family="DM Sans, sans-serif" font-size="9">Geological Strata</text>
+      <text x="850" y="163" text-anchor="middle" fill="#9e9484" font-family="DM Sans, sans-serif" font-size="9">Four Role Layers</text>
+
+      <!-- Branch 3: Outer Roles -->
+      <circle cx="150" cy="380" r="52" fill="#1a1816" stroke="#8fbf7f" stroke-width="1.8"/>
+      <text x="150" y="374" text-anchor="middle" fill="#8fbf7f" font-family="Cormorant Garamond, serif" font-size="14" font-weight="600">Outer Roles</text>
+      <text x="150" y="392" text-anchor="middle" fill="#9e9484" font-family="DM Sans, sans-serif" font-size="9">Executive Functions</text>
+
+      <!-- Branch 4: Inner Roles -->
+      <circle cx="950" cy="380" r="52" fill="#1a1816" stroke="#c47ba6" stroke-width="1.8"/>
+      <text x="950" y="374" text-anchor="middle" fill="#c47ba6" font-family="Cormorant Garamond, serif" font-size="14" font-weight="600">Inner Roles</text>
+      <text x="950" y="392" text-anchor="middle" fill="#9e9484" font-family="DM Sans, sans-serif" font-size="9">Emotional Functions</text>
+
+      <!-- Branch 5: Secret Roles -->
+      <circle cx="250" cy="580" r="56" fill="#1a1816" stroke="#c4917b" stroke-width="1.8"/>
+      <text x="250" y="570" text-anchor="middle" fill="#c4917b" font-family="Cormorant Garamond, serif" font-size="14" font-weight="600">Secret Roles</text>
+      <text x="250" y="588" text-anchor="middle" fill="#9e9484" font-family="DM Sans, sans-serif" font-size="9">Mansion · Triggering</text>
+      <text x="250" y="601" text-anchor="middle" fill="#9e9484" font-family="DM Sans, sans-serif" font-size="9">De-triggering</text>
+
+      <!-- Branch 6: Ghost Roles -->
+      <circle cx="850" cy="580" r="56" fill="#1a1816" stroke="#9b7bc4" stroke-width="1.8"/>
+      <text x="850" y="570" text-anchor="middle" fill="#9b7bc4" font-family="Cormorant Garamond, serif" font-size="14" font-weight="600">Ghost Roles</text>
+      <text x="850" y="588" text-anchor="middle" fill="#9e9484" font-family="DM Sans, sans-serif" font-size="9">Time Spirits · Allies</text>
+      <text x="850" y="601" text-anchor="middle" fill="#9e9484" font-family="DM Sans, sans-serif" font-size="9">Cultural Ghosts</text>
+
+      <!-- Branch 7: System Visualization -->
+      <circle cx="550" cy="620" r="50" fill="#1a1816" stroke="#7bc4b8" stroke-width="1.8"/>
+      <text x="550" y="614" text-anchor="middle" fill="#7bc4b8" font-family="Cormorant Garamond, serif" font-size="13" font-weight="600">System</text>
+      <text x="550" y="632" text-anchor="middle" fill="#7bc4b8" font-family="Cormorant Garamond, serif" font-size="13" font-weight="600">Visualization</text>
+    </svg>
+  </div>
+
+  <!-- CENTRAL QUESTIONS -->
+  <div class="context-box">
+    <h3>Central Question</h3>
+    <p><strong>What structures — agreements, roles, rules, and hidden influences — shape how relationship systems organise themselves, and how can a coach work with those structures to create healthier, more conscious systems?</strong></p>
+
+    <h3 class="mt-24">Why This Module Matters</h3>
+    <p>While the preceding Relationship Intelligence course addressed the <em>emotional flow</em> of systems ("What are you aware of?"), Geography addresses the <em>structural architecture</em> ("Who is doing what?" and "What are our agreements?"). Without structural awareness, coaches can only track feelings; with it, they can redesign the scaffolding on which feelings move. Geography provides the concrete toolkit for negotiating difference, redistributing role burden, surfacing hidden influences, and building an inclusive "Our Land" — the shared culture of any team, couple, or organisation.</p>
+
+    <h3 class="mt-24">Connection to ORSC Methodology</h3>
+    <p>Geography sits at the intersection of Deep Democracy and Relationship Systems Intelligence. It operationalises the ORSC principle that the relationship itself is the client by giving coaches structural tools — Lands Work, role strata, constellation mapping, and ghost role exorcism — that address the system's geography rather than any single member's psychology. It extends the Fundamentals concept of Designing the Alliance into the structural domain, and it previews the conflict-resolution work of the Path course by equipping coaches to see beneath surface disputes to the role layers that fuel them.</p>
+
+    <h3 class="mt-24">Elevator Pitch</h3>
+    <p class="elevator">Geography is about the structures beneath your relationships — the invisible agreements, the roles you didn't choose, the parts of yourself you've locked away, and the ghosts that haunt your team without anyone naming them. In this module, we learn to map those structures, celebrate the infinite diversity each person brings, and rebuild the shared landscape so every voice belongs.</p>
+  </div>
+
+  <!-- THEMATIC BRANCH OVERVIEW -->
+  <div class="context-box mt-40">
+    <h3>The Seven Thematic Branches</h3>
+    <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(300px,1fr)); gap:16px; margin-top:16px;">
+      <div style="border-left:3px solid var(--branch1); padding-left:14px;">
+        <h4 style="color:var(--branch1);">1. Lands Work &amp; Deep Democracy</h4>
+        <p style="font-size:13px;">The metaphor of internal geography — My Land, Your Land, Our Land — as a vehicle for honouring diversity and building empathy across difference. IDIC: Joy in the Difference.</p>
+      </div>
+      <div style="border-left:3px solid var(--branch2); padding-left:14px;">
+        <h4 style="color:var(--branch2);">2. Relationship Strata &amp; Role Theory</h4>
+        <p style="font-size:13px;">The geological metaphor: roles occur in progressively deeper layers (outer → inner → secret → ghost), each shaping the system's surface behaviour.</p>
+      </div>
+      <div style="border-left:3px solid var(--branch3); padding-left:14px;">
+        <h4 style="color:var(--branch3);">3. Outer Roles</h4>
+        <p style="font-size:13px;">Executive-function tasks that maintain the system externally — job descriptions, chores, operational duties. Roles are functions, not people.</p>
+      </div>
+      <div style="border-left:3px solid var(--branch4); padding-left:14px;">
+        <h4 style="color:var(--branch4);">4. Inner Roles</h4>
+        <p style="font-size:13px;">Emotional-maintenance functions — initiator, nurturer, disturber, distancer — that regulate the relational field. Often unconscious and polarised.</p>
+      </div>
+      <div style="border-left:3px solid var(--branch5); padding-left:14px;">
+        <h4 style="color:var(--branch5);">5. Secret Roles &amp; Mansion Work</h4>
+        <p style="font-size:13px;">Sub-personalities / aspects of self that live behind our edge. Triggering, de-triggering, and reclaiming the wisdom of marginalized selves.</p>
+      </div>
+      <div style="border-left:3px solid var(--branch6); padding-left:14px;">
+        <h4 style="color:var(--branch6);">6. Ghost Roles &amp; Time Spirits</h4>
+        <p style="font-size:13px;">Invisible third-party presences — the ex, the previous CEO, cultural forces like racism — that haunt the emotional field. Allies as the antidote.</p>
+      </div>
+      <div style="border-left:3px solid var(--branch7); padding-left:14px;">
+        <h4 style="color:var(--branch7);">7. System Visualization</h4>
+        <p style="font-size:13px;">Paper constellations — drawing the system to reveal bonds, conflicts, and peripheral members, then redesigning the picture toward a desired future.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- PILLAR 2 — CONCEPTS                                          -->
+<!-- ============================================================ -->
+<section class="pillar" id="pillar2">
+  <div class="section-intro">
+    <h1>High-Yield Concept Cards</h1>
+    <p>The 24 concepts most critical for Geography certification mastery. Click any card to expand.</p>
+  </div>
+
+  <div class="filter-bar" id="conceptFilters">
+    <label>Branch:</label>
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="branch1" style="border-color:var(--branch1);color:var(--branch1)">Lands Work</button>
+    <button class="filter-btn" data-filter="branch2" style="border-color:var(--branch2);color:var(--branch2)">Role Theory</button>
+    <button class="filter-btn" data-filter="branch3" style="border-color:var(--branch3);color:var(--branch3)">Outer Roles</button>
+    <button class="filter-btn" data-filter="branch4" style="border-color:var(--branch4);color:var(--branch4)">Inner Roles</button>
+    <button class="filter-btn" data-filter="branch5" style="border-color:var(--branch5);color:var(--branch5)">Secret Roles</button>
+    <button class="filter-btn" data-filter="branch6" style="border-color:var(--branch6);color:var(--branch6)">Ghost Roles</button>
+    <button class="filter-btn" data-filter="branch7" style="border-color:var(--branch7);color:var(--branch7)">System Viz</button>
+  </div>
+
+  <div class="cards-grid" id="conceptCards">
+
+    <!-- C1 -->
+    <div class="concept-card" data-branch="branch1" data-search="relationship geography internal geography structures agreements">
+      <div class="card-header" onclick="toggleCard(this)">
+        <span class="icon">📖</span>
+        <span class="branch-dot" style="background:var(--branch1)"></span>
+        <h4>Relationship Geography</h4>
+        <span class="toggle">▾</span>
+      </div>
+      <div class="card-body">
+        <div class="field"><div class="field-label">Definition</div><p>The study of the structural landscape of a relationship system — its agreements, roles, rules, and internal topography — that creates order and predictability.</p></div>
+        <div class="field"><div class="field-label">Plain-Language</div><p>Just as the earth has mountains, borders, and climates, every relationship has its own terrain of customs, expectations, and power structures. Geography maps that terrain so you can work with it consciously.</p></div>
+        <div class="field"><div class="field-label">Example</div><p>A couple fight about chores every week. A geography coach sees this not as a personality clash, but as a structural problem — unclear role agreements on the surface, with possible deeper role strata below.</p></div>
+        <div class="field"><div class="field-label">When It Matters</div><p>At the start of any Geography engagement — frame the entire coaching as structural exploration, not emotional excavation.</p></div>
+      </div>
+    </div>
+
+    <!-- C2 -->
+    <div class="concept-card" data-branch="branch1" data-search="deep democracy all perspectives truth blind men elephant">
+      <div class="card-header" onclick="toggleCard(this)">
+        <span class="icon">📖</span>
+        <span class="branch-dot" style="background:var(--branch1)"></span>
+        <h4>Deep Democracy</h4>
+        <span class="toggle">▾</span>
+      </div>
+      <div class="card-body">
+        <div class="field"><div class="field-label">Definition</div><p>The principle that all perspectives on a situation hold a piece of the truth and all perspectives have limitations. There is no single objective Truth — only the sum of valid experiences.</p></div>
+        <div class="field"><div class="field-label">Plain-Language</div><p>Like the blind men describing an elephant, each person's viewpoint is real and incomplete. Deep Democracy means every voice in the system deserves to be heard — even the unpopular minority voice — because the system cannot see itself whole without all its parts.</p></div>
+        <div class="field"><div class="field-label">Example</div><p>During a team conflict about strategy, the lone dissenter holds information the majority cannot see. A Deep Democracy approach validates that dissent rather than suppressing it.</p></div>
+        <div class="field"><div class="field-label">When It Matters</div><p>Every moment of Lands Work; anytime polarisation tempts you to side with one voice over another; when a system is marginalising a member.</p></div>
+      </div>
+    </div>
+
+    <!-- C3 -->
+    <div class="concept-card" data-branch="branch1" data-search="IDIC infinite diversity infinite combination joy difference curiosity fear vulcan surak">
+      <div class="card-header" onclick="toggleCard(this)">
+        <span class="icon">📖</span>
+        <span class="branch-dot" style="background:var(--branch1)"></span>
+        <h4>IDIC — Infinite Diversity in Infinite Combination</h4>
+        <span class="toggle">▾</span>
+      </div>
+      <div class="card-body">
+        <div class="field"><div class="field-label">Definition</div><p>The philosophical tenet — "Joy in the Difference" — holding that through casting out fear and becoming curious, differences become a source of delight rather than threat.</p></div>
+        <div class="field"><div class="field-label">Plain-Language</div><p>The greater the differences in a system, the greater the creative potential. Diversity is the raw material of innovation. When fear of the other gives way to curiosity, what was threatening becomes enriching.</p></div>
+        <div class="field"><div class="field-label">Example</div><p>A merged organisation of seven companies used Lands Work so each company's culture could be understood and valued — the holding company ended up feeling most healed because it finally felt understood.</p></div>
+        <div class="field"><div class="field-label">When It Matters</div><p>Setting context for the entire Geography course; framing any diversity or cross-cultural coaching; when fear of difference is paralysing a system.</p></div>
+      </div>
+    </div>
+
+    <!-- C4 -->
+    <div class="concept-card" data-branch="branch1" data-search="internal geography my land personal world culture beliefs values">
+      <div class="card-header" onclick="toggleCard(this)">
+        <span class="icon">📖</span>
+        <span class="branch-dot" style="background:var(--branch1)"></span>
+        <h4>Internal Geography (My Land)</h4>
+        <span class="toggle">▾</span>
+      </div>
+      <div class="card-body">
+        <div class="field"><div class="field-label">Definition</div><p>The unique internal world each individual inhabits — shaped by cultural background, education, personal experiences, and beliefs — complete with its own traditions, customs, border patrol, and climate.</p></div>
+        <div class="field"><div class="field-label">Plain-Language</div><p>You are an entire country. Your country has laws about how things are done, a border patrol that decides which new ideas get in, and a climate (warm, guarded, stormy). Understanding your own land is the first step before you can visit anyone else's.</p></div>
+        <div class="field"><div class="field-label">Example</div><p>One partner serves bacon and eggs for breakfast; the other expects an egg-white scramble. Neither is wrong — they come from different internal lands with different norms.</p></div>
+        <div class="field"><div class="field-label">When It Matters</div><p>Before any Lands Work exercise; when clients assume their truth is THE truth; when diversity issues arise.</p></div>
+      </div>
+    </div>
+
+    <!-- C5 -->
+    <div class="concept-card" data-branch="branch1" data-search="metaskills respect inquiry awareness deep democracy stance attitude">
+      <div class="card-header" onclick="toggleCard(this)">
+        <span class="icon">📖</span>
+        <span class="branch-dot" style="background:var(--branch1)"></span>
+        <h4>Metaskills for Geography</h4>
+        <span class="toggle">▾</span>
+      </div>
+      <div class="card-body">
+        <div class="field"><div class="field-label">Definition</div><p>The three intentionally generated emotional stances required for Geography coaching: Respect, Inquiry/Awareness, and Deep Democracy. A metaskill is an attitude or philosophy that the coach embodies to hold the space.</p></div>
+        <div class="field"><div class="field-label">Plain-Language</div><p>Before you use any Geography tool, tune your emotional instrument. Stand in deep respect (their world is valid), curiosity (I want to understand), and democracy (every voice matters). These aren't techniques — they're who you become as you coach.</p></div>
+        <div class="field"><div class="field-label">Example</div><p>A coach visiting a partner's "land" during a Lands exercise and finding it repugnant must return to Respect and Inquiry before proceeding — or they model colonisation, not travel.</p></div>
+        <div class="field"><div class="field-label">When It Matters</div><p>During alliance design for any Geography exercise; whenever a coach notices judgment arising; as the foundational coaching stance throughout the module.</p></div>
+      </div>
+    </div>
+
+    <!-- C6 -->
+    <div class="concept-card" data-branch="branch1" data-search="our land third entity shared culture import values collaboration">
+      <div class="card-header" onclick="toggleCard(this)">
+        <span class="icon">📖</span>
+        <span class="branch-dot" style="background:var(--branch1)"></span>
+        <h4>Our Land</h4>
+        <span class="toggle">▾</span>
+      </div>
+      <div class="card-body">
+        <div class="field"><div class="field-label">Definition</div><p>The third territory co-created by partners who each import the best of their individual lands into a shared space — a new country built from conscious choice about which values, perspectives, and practices to honour together.</p></div>
+        <div class="field"><div class="field-label">Plain-Language</div><p>My Land + Your Land ≠ Our Land. Our Land is something entirely new — a conscious co-creation where each person's gifts are intentionally woven in, rather than one land colonising the other.</p></div>
+        <div class="field"><div class="field-label">Example</div><p>After visiting each other's lands, a couple decides to import Partner A's value of spontaneity and Partner B's value of financial prudence into their shared life — creating an Our Land that has both adventure and stability.</p></div>
+        <div class="field"><div class="field-label">When It Matters</div><p>The culminating phase of every Lands Work exercise; organisational culture-building after merger; designing team agreements.</p></div>
+      </div>
+    </div>
+
+    <!-- C7 -->
+    <div class="concept-card" data-branch="branch2" data-search="geological strata layers roles relationship metaphor highway cut">
+      <div class="card-header" onclick="toggleCard(this)">
+        <span class="icon">📖</span>
+        <span class="branch-dot" style="background:var(--branch2)"></span>
+        <h4>Geological Strata of Roles</h4>
+        <span class="toggle">▾</span>
+      </div>
+      <div class="card-body">
+        <div class="field"><div class="field-label">Definition</div><p>The metaphor of geological layering applied to relationship roles: four progressively deeper layers (Outer → Inner → Secret → Ghost) that each influence the system's surface behaviour. Addressing only the surface layer without examining deeper strata compromises coaching effectiveness.</p></div>
+        <div class="field"><div class="field-label">Plain-Language</div><p>Like a road cut exposing limestone over shale over basalt, relationship conflicts have visible layers (who does the dishes) and hidden layers (a frightened inner child, or the ghost of an ex). A Geography coach reads the strata.</p></div>
+        <div class="field"><div class="field-label">Example</div><p>A team argues repeatedly about meeting agendas (outer role issue). The real problem is the ghost of a previous manager who was fired for speaking up (ghost role). Until the ghost is named, the outer issue keeps recycling.</p></div>
+        <div class="field"><div class="field-label">When It Matters</div><p>When outer or inner role coaching fails to resolve or issues recycle — that's the signal to look deeper in the strata.</p></div>
+      </div>
+    </div>
+
+    <!-- C8 -->
+    <div class="concept-card" data-branch="branch3" data-search="outer roles executive functions tasks jobs descriptions not people">
+      <div class="card-header" onclick="toggleCard(this)">
+        <span class="icon">📖</span>
+        <span class="branch-dot" style="background:var(--branch3)"></span>
+        <h4>Outer Roles</h4>
+        <span class="toggle">▾</span>
+      </div>
+      <div class="card-body">
+        <div class="field"><div class="field-label">Definition</div><p>The executive functions or external maintenance tasks of a system — frequently identified by job descriptions or task allocation. These roles belong to the structure of the relationship, not to any individual person.</p></div>
+        <div class="field"><div class="field-label">Plain-Language</div><p>Cooking, driving the kids, paying bills, being CEO — these are jobs the system needs done. The critical insight: "May = cook" is a role confusion. Cooking is a function. Anyone could do it.</p></div>
+        <div class="field"><div class="field-label">Example</div><p>In a family, one person always does school pick-up. They resent it, but no one else steps in. The coach separates the person from the role: "Pick-up is a function this family needs. How can we populate it differently?"</p></div>
+        <div class="field"><div class="field-label">When It Matters</div><p>When clients present task-based complaints; when job descriptions are unclear; as the first diagnostic layer before going deeper.</p></div>
+      </div>
+    </div>
+
+    <!-- C9 -->
+    <div class="concept-card" data-branch="branch3" data-search="role nausea sick tired same role stifling claustrophobic">
+      <div class="card-header" onclick="toggleCard(this)">
+        <span class="icon">📖</span>
+        <span class="branch-dot" style="background:var(--branch3)"></span>
+        <h4>Role Nausea</h4>
+        <span class="toggle">▾</span>
+      </div>
+      <div class="card-body">
+        <div class="field"><div class="field-label">Definition</div><p>The experience of becoming heartily sick of playing the same role in a system. Prolonged occupation of a fixed role creates a stifling, claustrophobic feeling and signals the need for role redistribution.</p></div>
+        <div class="field"><div class="field-label">Plain-Language</div><p>Imagine wearing the same coat every day for years — eventually you'd tear it off. That's role nausea. It's the system's signal that a role needs to be populated by someone else or shared.</p></div>
+        <div class="field"><div class="field-label">Example</div><p>Mary always has to calm down the CEO after board meetings. She's exhausted by the caretaker role. The coach helps the team see that "CEO-calmer" is a system function anyone could learn to fill.</p></div>
+        <div class="field"><div class="field-label">When It Matters</div><p>When someone expresses burnout, resentment, or "I'm always the one who…" — classic nausea language.</p></div>
+      </div>
+    </div>
+
+    <!-- C10 -->
+    <div class="concept-card" data-branch="branch3" data-search="role confusion unclear expectations blended families job description">
+      <div class="card-header" onclick="toggleCard(this)">
+        <span class="icon">📖</span>
+        <span class="branch-dot" style="background:var(--branch3)"></span>
+        <h4>Role Confusion, New Roles &amp; Poorly Occupied Roles</h4>
+        <span class="toggle">▾</span>
+      </div>
+      <div class="card-body">
+        <div class="field"><div class="field-label">Definition</div><p><strong>Role Confusion</strong>: unclear expectations about who does what. <strong>Need for New Roles</strong>: developmental change creates a role vacuum. <strong>Poorly Occupied Roles</strong>: the current occupant is bad at the role, or the role is outdated.</p></div>
+        <div class="field"><div class="field-label">Plain-Language</div><p>Three variants of outer-role dysfunction: nobody knows who's supposed to do it (confusion), nobody's doing it because it didn't exist before (new role), or the wrong person's stuck doing it (poorly occupied). All are fixable once you see roles as functions.</p></div>
+        <div class="field"><div class="field-label">Example</div><p>A blended family: what is the new girlfriend's role with his children? That's role confusion. A startup that grows from 5 to 50 employees needs new HR functions — that's need for new roles.</p></div>
+        <div class="field"><div class="field-label">When It Matters</div><p>When "That's not my job!" shows up; when a family or org transitions through a developmental milestone; when a role is being done badly.</p></div>
+      </div>
+    </div>
+
+    <!-- C11 -->
+    <div class="concept-card" data-branch="branch4" data-search="inner roles emotional functioning maintenance relationship initiator pursuer distancer nurturer disturber">
+      <div class="card-header" onclick="toggleCard(this)">
+        <span class="icon">📖</span>
+        <span class="branch-dot" style="background:var(--branch4)"></span>
+        <h4>Inner Roles</h4>
+        <span class="toggle">▾</span>
+      </div>
+      <div class="card-body">
+        <div class="field"><div class="field-label">Definition</div><p>Roles that maintain the emotional functioning and internal regulation of the relationship — often unconscious, carrying important values, and frequently appearing in polar opposites (pursuer/distancer, initiator/peacemaker).</p></div>
+        <div class="field"><div class="field-label">Plain-Language</div><p>Every relationship needs someone to start the hard conversations (initiator), someone to push for closeness (pursuer), and someone to hold boundaries (distancer). These are emotional jobs the system needs filled. The person currently doing them is not synonymous with the role.</p></div>
+        <div class="field"><div class="field-label">Example</div><p>Jane always raises difficult issues in team meetings. The team relies on her, even resents her for it. But if Jane leaves, someone else will step into that "disturber" role — because the system requires it.</p></div>
+        <div class="field"><div class="field-label">When It Matters</div><p>When partners polarise ("You're always the emotional one"); when someone is blamed for a relational function they're carrying; when an inner role goes missing after someone leaves.</p></div>
+      </div>
+    </div>
+
+    <!-- C12 -->
+    <div class="concept-card" data-branch="branch4" data-search="roles functions not people separate person role vacate coat">
+      <div class="card-header" onclick="toggleCard(this)">
+        <span class="icon">📖</span>
+        <span class="branch-dot" style="background:var(--branch4)"></span>
+        <h4>Roles Are Functions, Not People</h4>
+        <span class="toggle">▾</span>
+      </div>
+      <div class="card-body">
+        <div class="field"><div class="field-label">Definition</div><p>The foundational Geography principle that roles belong to the system, not to individuals. A role can be occupied by anyone. When a person becomes equivalent to their role, rigidity and resentment follow.</p></div>
+        <div class="field"><div class="field-label">Plain-Language</div><p>Separating the dancer from the dance. "You are not the role — you are the person currently doing the job. That job could be done differently, shared, or rotated."</p></div>
+        <div class="field"><div class="field-label">Example</div><p>The coach invites partners to take their role off like a coat and place it out in front of them. Now the couple can look at the role together, as a team, and decide how to handle it — rather than attacking each other.</p></div>
+        <div class="field"><div class="field-label">When It Matters</div><p>The pivotal reframe in every outer and inner role coaching session. Without this education, clients stay stuck in blame.</p></div>
+      </div>
+    </div>
+
+    <!-- C13 -->
+    <div class="concept-card" data-branch="branch5" data-search="secret roles aspects self subpersonalities secondary identities mansion edge">
+      <div class="card-header" onclick="toggleCard(this)">
+        <span class="icon">📖</span>
+        <span class="branch-dot" style="background:var(--branch5)"></span>
+        <h4>Secret Roles (Aspects of Self)</h4>
+        <span class="toggle">▾</span>
+      </div>
+      <div class="card-body">
+        <div class="field"><div class="field-label">Definition</div><p>Sub-personalities or secondary identities that live on the other side of our edge — psychological structures that pattern behaviour. We are not one entity but many selves (inner child, protector, rebel, future self, etc.). Secret selves are revealed primarily through relationship.</p></div>
+        <div class="field"><div class="field-label">Plain-Language</div><p>You are a mansion with many rooms. Some rooms you visit daily (your professional self). Others are locked (your wounded child, your secret rebel). Your partners show you rooms you didn't know existed. Wholeness comes from allowing all selves a voice.</p></div>
+        <div class="field"><div class="field-label">Example</div><p>A senior executive who is always composed discovers, through mansion work, a "party self" full of creative energy. Bringing that aspect into their leadership transforms the team culture.</p></div>
+        <div class="field"><div class="field-label">When It Matters</div><p>When outer/inner role coaching doesn't resolve; when clients seem to be "hijacked" by intense reactions; when you sense there's a deeper pattern beneath the surface behaviour.</p></div>
+      </div>
+    </div>
+
+    <!-- C14 -->
+    <div class="concept-card" data-branch="branch5" data-search="triggered triggering associational cascade amygdala hijack fight flight freeze">
+      <div class="card-header" onclick="toggleCard(this)">
+        <span class="icon">📖</span>
+        <span class="branch-dot" style="background:var(--branch5)"></span>
+        <h4>Being Triggered</h4>
+        <span class="toggle">▾</span>
+      </div>
+      <div class="card-body">
+        <div class="field"><div class="field-label">Definition</div><p>When a current event triggers an associational cascade to a past difficult experience, causing a secret self to rush up over the edge and seize executive function. The competent adult self is pushed aside, replaced by the self who experienced the original fright.</p></div>
+        <div class="field"><div class="field-label">Plain-Language</div><p>A resident of the mansion cellar suddenly appears at the front door demanding to run the house. You feel out of control — overreacting, de-skilled, paralysed. It's your brain remembering where the tiger was.</p></div>
+        <div class="field"><div class="field-label">Example</div><p>Instead of a CEO and CFO discussing budget, a triggered 5-year-old and a defiant 12-year-old are now in a fight. Neither adult is home.</p></div>
+        <div class="field"><div class="field-label">When It Matters</div><p>Signs: feelings out of proportion to the situation, loss of competencies, paralysis, feeling out of control. These four signals tell you a triggered self has taken over.</p></div>
+      </div>
+    </div>
+
+    <!-- C15 -->
+    <div class="concept-card" data-branch="branch5" data-search="de-triggering adult self negotiate stand down separate identify dis-identify">
+      <div class="card-header" onclick="toggleCard(this)">
+        <span class="icon">📖</span>
+        <span class="branch-dot" style="background:var(--branch5)"></span>
+        <h4>De-triggering</h4>
+        <span class="toggle">▾</span>
+      </div>
+      <div class="card-body">
+        <div class="field"><div class="field-label">Definition</div><p>The process by which the competent adult self creates relationship with the triggered self, negotiates with it to stand down, and resumes executive function. It involves identifying a secret self and then dis-identifying by placing it outside of oneself.</p></div>
+        <div class="field"><div class="field-label">Plain-Language</div><p>You cannot fire your triggered selves — they serve an evolutionary function. You can, however, become their good parent: listen to their fear, acknowledge their service, take over their job, and firmly ask them to step back so the adult can drive.</p></div>
+        <div class="field"><div class="field-label">Example</div><p>A client terrified of public speaking negotiates with her frightened 7-year-old self before a presentation: "I see you. I know you're scared. But I'm the adult now. Go to your safe room while I do this speech."</p></div>
+        <div class="field"><div class="field-label">When It Matters</div><p>Whenever triggering is impacting relationship functioning; as homework between sessions; before entering known triggering situations. Start with easy triggers and work up.</p></div>
+      </div>
+    </div>
+
+    <!-- C16 -->
+    <div class="concept-card" data-branch="branch6" data-search="ghost roles invisible third party presence elephant room haunting not expressed">
+      <div class="card-header" onclick="toggleCard(this)">
+        <span class="icon">📖</span>
+        <span class="branch-dot" style="background:var(--branch6)"></span>
+        <h4>Ghost Roles</h4>
+        <span class="toggle">▾</span>
+      </div>
+      <div class="card-body">
+        <div class="field"><div class="field-label">Definition</div><p>Invisible third-party presences that move in and out of the relationship field, impacting the emotional atmosphere without being named or expressed. The system is "edged against" experiencing them.</p></div>
+        <div class="field"><div class="field-label">Plain-Language</div><p>The elephant in the room. The ex who's never mentioned but whose shadow falls over every argument. The memory of the layoffs that makes everyone afraid to speak up. Ghosts haunt until they're named.</p></div>
+        <div class="field"><div class="field-label">Example</div><p>New parents lost their sex life. The ghost wasn't exhaustion — it was the ghost of their previous robust sex life. They kept comparing themselves to who they used to be, instead of creating a new identity as lovers and parents.</p></div>
+        <div class="field"><div class="field-label">When It Matters</div><p>When something is clearly felt but not spoken; when the emotional field shifts without explanation; when coaching the visible players doesn't resolve the tension.</p></div>
+      </div>
+    </div>
+
+    <!-- C17 -->
+    <div class="concept-card" data-branch="branch6" data-search="time spirits racism homophobia prejudice cultural emotional field society world channel">
+      <div class="card-header" onclick="toggleCard(this)">
+        <span class="icon">📖</span>
+        <span class="branch-dot" style="background:var(--branch6)"></span>
+        <h4>Time Spirits</h4>
+        <span class="toggle">▾</span>
+      </div>
+      <div class="card-body">
+        <div class="field"><div class="field-label">Definition</div><p>A potent form of ghost role sourced from the larger societal emotional field — racism, homophobia, prejudice, terrorism, economic trauma — that pressures the relationship system from the world channel. Time spirits change, escalate, diminish, or disappear over time.</p></div>
+        <div class="field"><div class="field-label">Plain-Language</div><p>When a biracial couple argues, they aren't just two people — they carry the full weight of their racial histories behind them. The "spirit of the time" amplifies personal tensions into cultural ones. Coaching this is world work.</p></div>
+        <div class="field"><div class="field-label">Example</div><p>Gay and lesbian couples permanently carry the time spirit of homophobia. It doesn't just show up during discrimination — it subtly shapes every decision about visibility, safety, and self-expression.</p></div>
+        <div class="field"><div class="field-label">When It Matters</div><p>When diversity, race, gender, or cultural issues surface; when the emotional charge in the room feels bigger than the people present; when coaching feels like world work.</p></div>
+      </div>
+    </div>
+
+    <!-- C18 -->
+    <div class="concept-card" data-branch="branch6" data-search="allies positive ghosts secret selves future self helper wisdom inner resources">
+      <div class="card-header" onclick="toggleCard(this)">
+        <span class="icon">📖</span>
+        <span class="branch-dot" style="background:var(--branch6)"></span>
+        <h4>Allies</h4>
+        <span class="toggle">▾</span>
+      </div>
+      <div class="card-body">
+        <div class="field"><div class="field-label">Definition</div><p>Secret selves or positive ghosts that can support us in working with difficult situations. The Future Self is the prototypical ally. A second meaning (from Castaneda/Mindell): anything that disturbs our consciousness has an ally component that increases awareness through struggle.</p></div>
+        <div class="field"><div class="field-label">Plain-Language</div><p>Your inner wise woman, your playful child, your future self ten years from now — these are inner allies you can call on when ghosts or gremlins attack. Even adversaries can become allies once you've wrestled with them long enough.</p></div>
+        <div class="field"><div class="field-label">Example</div><p>A team facing the ghost of a previous CEO's beloved culture is coached to call on their collective "visionary self" — their own positive ghost of their aspirational future — to stand up to the old ghost.</p></div>
+        <div class="field"><div class="field-label">When It Matters</div><p>During de-triggering when the client needs support; when the system faces a powerful ghost and needs internal resources; any time a client needs to access strength or wisdom beyond their everyday identity.</p></div>
+      </div>
+    </div>
+
+    <!-- C19 -->
+    <div class="concept-card" data-branch="branch7" data-search="paper constellation visual system drawing bonds strengths weaknesses snapshot">
+      <div class="card-header" onclick="toggleCard(this)">
+        <span class="icon">📖</span>
+        <span class="branch-dot" style="background:var(--branch7)"></span>
+        <h4>Paper Constellation</h4>
+        <span class="toggle">▾</span>
+      </div>
+      <div class="card-body">
+        <div class="field"><div class="field-label">Definition</div><p>A visual drawing method for representing a relationship system on paper — placing members (as triangles for people, squares for things/events) within a circle, with line types showing bond strength (weak/average/strong/conflict), then redrawing toward a desired future.</p></div>
+        <div class="field"><div class="field-label">Plain-Language</div><p>Draw your system as a snapshot. Who's at the centre? Who's on the edge? Who's outside entirely? Which bonds are strong, which are fraying? Then draw it again — as you want it to be. The gap between the two pictures is your coaching roadmap.</p></div>
+        <div class="field"><div class="field-label">Example</div><p>A client draws their family system and sees that a recent event (a square symbol) has pushed them to the periphery of their own system. The insight alone shifts their commitment to action.</p></div>
+        <div class="field"><div class="field-label">When It Matters</div><p>When a single person wants to map a complex system; when you want each team member's subjective view of the system compared; as a diagnostic at the start of an engagement.</p></div>
+      </div>
+    </div>
+
+    <!-- C20 -->
+    <div class="concept-card" data-branch="branch1" data-search="travel traveler visitor tourist openness respect curiosity landing visiting">
+      <div class="card-header" onclick="toggleCard(this)">
+        <span class="icon">📖</span>
+        <span class="branch-dot" style="background:var(--branch1)"></span>
+        <h4>The Traveler Metaphor</h4>
+        <span class="toggle">▾</span>
+      </div>
+      <div class="card-body">
+        <div class="field"><div class="field-label">Definition</div><p>The coaching stance of approaching another person's internal world like a seasoned international traveler — entering with openness, respect, and curiosity; expecting difference as part of the adventure rather than a threat to one's own reality.</p></div>
+        <div class="field"><div class="field-label">Plain-Language</div><p>When you visit Paris, you don't complain about the lack of decaf coffee — that's part of the French experience. The same attitude applies to visiting your partner's world. You're a tourist, not a coloniser. You don't have to move there; you're just visiting.</p></div>
+        <div class="field"><div class="field-label">Example</div><p>During Lands Work, Partner A steps into Partner B's land about financial risk. Instead of arguing, A visits as a curious tourist: "So in your land, security means X? That's fascinating — tell me more."</p></div>
+        <div class="field"><div class="field-label">When It Matters</div><p>Setting up the Lands Work alliance; whenever partners slip into judgment; as the emotional container for all diversity work.</p></div>
+      </div>
+    </div>
+
+    <!-- C21 -->
+    <div class="concept-card" data-branch="branch5" data-search="mansion visualization dwelling rooms selves professional outrageous hidden positive secret">
+      <div class="card-header" onclick="toggleCard(this)">
+        <span class="icon">📖</span>
+        <span class="branch-dot" style="background:var(--branch5)"></span>
+        <h4>The Mansion Visualization</h4>
+        <span class="toggle">▾</span>
+      </div>
+      <div class="card-body">
+        <div class="field"><div class="field-label">Definition</div><p>A guided visualization in which the client enters a dwelling within My Land that houses all their different selves — visiting rooms of their professional self, outrageous self, hidden self, and a positive self eager for more expression. The mansion is a method for discovering and relating to sub-personalities.</p></div>
+        <div class="field"><div class="field-label">Plain-Language</div><p>Close your eyes and enter your inner mansion. Walk the halls. Who lives in the front room? Who's locked in the cellar? Who is shy but longing to come out? The visualization gives you a map of your internal population.</p></div>
+        <div class="field"><div class="field-label">Example</div><p>A client discovers a "sensual goddess" self locked in a back room. Through unfolding that aspect's essence energy, she brings more creativity and confidence into her leadership style.</p></div>
+        <div class="field"><div class="field-label">When It Matters</div><p>As the foundational exercise before any secret selves coaching; for self-knowledge and range expansion; as preparation for de-triggering work.</p></div>
+      </div>
+    </div>
+
+    <!-- C22 -->
+    <div class="concept-card" data-branch="branch5" data-search="essence energy embody multi-channel movement sound body sensation name forward action">
+      <div class="card-header" onclick="toggleCard(this)">
+        <span class="icon">📖</span>
+        <span class="branch-dot" style="background:var(--branch5)"></span>
+        <h4>Essence Energy of a Secret Self</h4>
+        <span class="toggle">▾</span>
+      </div>
+      <div class="card-body">
+        <div class="field"><div class="field-label">Definition</div><p>The distilled, core quality of a secret self once it has been embodied multi-channelly (movement, sound, visual, body sensation). The essence is the gift that aspect holds for the client's life and relationships.</p></div>
+        <div class="field"><div class="field-label">Plain-Language</div><p>Every secret self has a seed of wisdom at its core. The rebel's essence might be "courage." The shy child's essence might be "tenderness." By moving and sounding that self, you find its concentrated gift and can bring just that energy into your relationships.</p></div>
+        <div class="field"><div class="field-label">Example</div><p>Two partners' secret selves (a playful child and a wise elder) find a common "essence dance" — a movement that combines curiosity and groundedness. This dance becomes a touchstone for their relationship.</p></div>
+        <div class="field"><div class="field-label">When It Matters</div><p>During unfolding of positive secret aspects; when doing Lands Work with secret selves; any time you want to convert insight into embodied, livable energy.</p></div>
+      </div>
+    </div>
+
+    <!-- C23 -->
+    <div class="concept-card" data-branch="branch1" data-search="design alliance partnership agreement baggage no right no wrong just different">
+      <div class="card-header" onclick="toggleCard(this)">
+        <span class="icon">📖</span>
+        <span class="branch-dot" style="background:var(--branch1)"></span>
+        <h4>Designing the Alliance (Geography Context)</h4>
+        <span class="toggle">▾</span>
+      </div>
+      <div class="card-body">
+        <div class="field"><div class="field-label">Definition</div><p>The critical set-up step before any Geography exercise: getting explicit agreement from all partners to put down their baggage (positions), be willing tourists, stand in the metaskills, and stretch into "no right, no wrong — just differences."</p></div>
+        <div class="field"><div class="field-label">Plain-Language</div><p>Before you travel, you pack. Before Geography coaching, you unpack. Leave your position at the door. Get everyone's genuine buy-in that this is about discovery, not winning. If someone can't do that, the exercise won't work.</p></div>
+        <div class="field"><div class="field-label">Example</div><p>Before organisational Lands Work with seven departments, the coach gets explicit agreement from every participant to wholeheartedly enter other departments' lands. Without this step, people role-play instead of truly stretching.</p></div>
+        <div class="field"><div class="field-label">When It Matters</div><p>Before every single Lands Work exercise, role coaching session, or de-triggering process. The alliance IS the container; without it, the work collapses.</p></div>
+      </div>
+    </div>
+
+    <!-- C24 -->
+    <div class="concept-card" data-branch="branch2" data-search="problem out in front separate externalize coat vacate role object">
+      <div class="card-header" onclick="toggleCard(this)">
+        <span class="icon">📖</span>
+        <span class="branch-dot" style="background:var(--branch2)"></span>
+        <h4>Problem Out in Front</h4>
+        <span class="toggle">▾</span>
+      </div>
+      <div class="card-body">
+        <div class="field"><div class="field-label">Definition</div><p>The technique of externalising a role, ghost, or triggered self by placing it symbolically "over there" — outside the person or the couple — so that the system can look at it together as a team rather than fighting within it.</p></div>
+        <div class="field"><div class="field-label">Plain-Language</div><p>Take the problem off like a coat and put it on the chair across from you. Now it's an object you can examine together. You're no longer inside the problem — you're looking at it from the outside, side by side.</p></div>
+        <div class="field"><div class="field-label">Example</div><p>A ghost of "the firings" is placed out in front of a team. The coach asks: "What's it like now that the ghost is out in front?" Relief floods the room. Now they can strategise as allies against a common adversary.</p></div>
+        <div class="field"><div class="field-label">When It Matters</div><p>Inner role coaching (vacating roles), de-triggering (placing the triggered self outside), ghost role work (externalising the ghost). The pivotal move that transforms adversaries into teammates.</p></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- PILLAR 3 — APPLICATION LAB                                   -->
+<!-- ============================================================ -->
+<section class="pillar" id="pillar3">
+  <div class="section-intro">
+    <h1>Application Lab — Pick, Plug &amp; Play</h1>
+    <p>Every coaching exercise extracted from the Geography manual. Filter by branch, difficulty, or coaching phase.</p>
+  </div>
+
+  <div class="filter-bar" id="exerciseFilters">
+    <label>Branch:</label>
+    <button class="filter-btn active" data-filter="all" data-type="branch">All</button>
+    <button class="filter-btn" data-filter="branch1" data-type="branch">Lands Work</button>
+    <button class="filter-btn" data-filter="branch3" data-type="branch">Outer Roles</button>
+    <button class="filter-btn" data-filter="branch4" data-type="branch">Inner Roles</button>
+    <button class="filter-btn" data-filter="branch5" data-type="branch">Secret Roles</button>
+    <button class="filter-btn" data-filter="branch6" data-type="branch">Ghost Roles</button>
+    <button class="filter-btn" data-filter="branch7" data-type="branch">System Viz</button>
+  </div>
+  <div class="filter-bar" id="difficultyFilters">
+    <label>Difficulty:</label>
+    <button class="filter-btn active" data-filter="all" data-type="diff">All</button>
+    <button class="filter-btn" data-filter="foundational" data-type="diff">Foundational</button>
+    <button class="filter-btn" data-filter="intermediate" data-type="diff">Intermediate</button>
+    <button class="filter-btn" data-filter="advanced" data-type="diff">Advanced</button>
+  </div>
+
+  <div id="exerciseCards" style="display:flex; flex-direction:column; gap:16px; margin-top:16px;">
+
+    <!-- EX1: My Land Visualization -->
+    <div class="exercise-card" data-branch="branch1" data-diff="foundational" data-search="my land visualization guided journey border patrol climate culture">
+      <div class="ex-header" onclick="toggleCard(this)">
+        <span class="icon">🔧</span>
+        <div class="ex-meta">
+          <h4>My Land Visualization</h4>
+          <div class="tags">
+            <span style="border-color:var(--branch1); color:var(--branch1)">Lands Work</span>
+            <span class="difficulty-tag foundational">Foundational</span>
+            <span>Revealing the System</span>
+          </div>
+        </div>
+        <span class="toggle">▾</span>
+      </div>
+      <div class="ex-body">
+        <div class="ex-section"><div class="ex-section-label">Purpose</div><p>Help individuals discover and articulate their unique internal geography — their beliefs, values, boundaries, and cultural customs — as a foundation for all subsequent Lands Work.</p></div>
+        <div class="ex-section"><div class="ex-section-label">When to Use</div><p>At the opening of a Geography engagement; before any Pairs Lands Work; whenever clients need to ground in self-awareness before exploring difference.</p></div>
+        <div class="ex-section"><div class="ex-section-label">Why It Works</div><p>People cannot appreciate difference until they understand their own starting point. The visualization creates a vivid, embodied experience of one's internal world that is far richer than intellectual analysis.</p></div>
+        <div class="ex-visual">
+          <div class="ex-visual-label">▸ Visualization Journey Map</div>
+          <svg viewBox="0 0 700 200" xmlns="http://www.w3.org/2000/svg">
+            <defs><marker id="ah1" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#c9a96e"/></marker></defs>
+            <!-- Path -->
+            <line x1="60" y1="100" x2="640" y2="100" stroke="#2e2a24" stroke-width="2" stroke-dasharray="4,4"/>
+            <!-- Nodes -->
+            <circle cx="70" cy="100" r="28" fill="#1a1816" stroke="#c9a96e" stroke-width="1.5"/>
+            <text x="70" y="95" text-anchor="middle" fill="#c9a96e" font-family="Cormorant Garamond, serif" font-size="10" font-weight="600">Relax</text>
+            <text x="70" y="108" text-anchor="middle" fill="#9e9484" font-family="DM Sans, sans-serif" font-size="8">&amp; Breathe</text>
+
+            <line x1="98" y1="100" x2="148" y2="100" stroke="#c9a96e" stroke-width="1.5" marker-end="url(#ah1)"/>
+            <circle cx="175" cy="100" r="28" fill="#1a1816" stroke="#c9a96e" stroke-width="1.5"/>
+            <text x="175" y="95" text-anchor="middle" fill="#c9a96e" font-family="Cormorant Garamond, serif" font-size="10" font-weight="600">Border</text>
+            <text x="175" y="108" text-anchor="middle" fill="#9e9484" font-family="DM Sans, sans-serif" font-size="8">Patrol</text>
+
+            <line x1="203" y1="100" x2="253" y2="100" stroke="#c9a96e" stroke-width="1.5" marker-end="url(#ah1)"/>
+            <circle cx="280" cy="100" r="28" fill="#1a1816" stroke="#c9a96e" stroke-width="1.5"/>
+            <text x="280" y="95" text-anchor="middle" fill="#c9a96e" font-family="Cormorant Garamond, serif" font-size="10" font-weight="600">Climate</text>
+            <text x="280" y="108" text-anchor="middle" fill="#9e9484" font-family="DM Sans, sans-serif" font-size="8">&amp; Terrain</text>
+
+            <line x1="308" y1="100" x2="358" y2="100" stroke="#c9a96e" stroke-width="1.5" marker-end="url(#ah1)"/>
+            <circle cx="385" cy="100" r="28" fill="#1a1816" stroke="#c9a96e" stroke-width="1.5"/>
+            <text x="385" y="95" text-anchor="middle" fill="#c9a96e" font-family="Cormorant Garamond, serif" font-size="10" font-weight="600">Culture</text>
+            <text x="385" y="108" text-anchor="middle" fill="#9e9484" font-family="DM Sans, sans-serif" font-size="8">&amp; Beliefs</text>
+
+            <line x1="413" y1="100" x2="463" y2="100" stroke="#c9a96e" stroke-width="1.5" marker-end="url(#ah1)"/>
+            <circle cx="490" cy="100" r="28" fill="#1a1816" stroke="#c9a96e" stroke-width="1.5"/>
+            <text x="490" y="95" text-anchor="middle" fill="#c9a96e" font-family="Cormorant Garamond, serif" font-size="10" font-weight="600">Welcome</text>
+            <text x="490" y="108" text-anchor="middle" fill="#9e9484" font-family="DM Sans, sans-serif" font-size="8">&amp; Taboo</text>
+
+            <line x1="518" y1="100" x2="568" y2="100" stroke="#c9a96e" stroke-width="1.5" marker-end="url(#ah1)"/>
+            <circle cx="595" cy="100" r="28" fill="#1a1816" stroke="#c9a96e" stroke-width="1.5"/>
+            <text x="595" y="90" text-anchor="middle" fill="#c9a96e" font-family="Cormorant Garamond, serif" font-size="10" font-weight="600">Aerial</text>
+            <text x="595" y="103" text-anchor="middle" fill="#c9a96e" font-family="Cormorant Garamond, serif" font-size="10" font-weight="600">View</text>
+            <text x="595" y="116" text-anchor="middle" fill="#9e9484" font-family="DM Sans, sans-serif" font-size="8">↑ Rise up</text>
+
+            <!-- Labels below -->
+            <text x="70" y="145" text-anchor="middle" fill="#7a7264" font-family="DM Sans, sans-serif" font-size="8">📝 Notes</text>
+            <text x="175" y="145" text-anchor="middle" fill="#7a7264" font-family="DM Sans, sans-serif" font-size="8">📝 Notes</text>
+            <text x="280" y="145" text-anchor="middle" fill="#7a7264" font-family="DM Sans, sans-serif" font-size="8">📝 Notes</text>
+            <text x="385" y="145" text-anchor="middle" fill="#7a7264" font-family="DM Sans, sans-serif" font-size="8">📝 Notes</text>
+            <text x="490" y="145" text-anchor="middle" fill="#7a7264" font-family="DM Sans, sans-serif" font-size="8">📝 Notes</text>
+            <text x="595" y="145" text-anchor="middle" fill="#7a7264" font-family="DM Sans, sans-serif" font-size="8">📝 Notes</text>
+            <text x="350" y="180" text-anchor="middle" fill="#8a7448" font-family="DM Sans, sans-serif" font-size="9" font-style="italic">Each stop: pause → experience → jot notes → move deeper</text>
+          </svg>
+        </div>
+        <div class="ex-section"><div class="ex-section-label">Step-by-Step</div>
+          <ol>
+            <li>Have participants get comfortable with pen and paper. Guide them to close eyes, take deep breaths, and let the body relax.</li>
+            <li>Invite them to travel to "My Land" — the internal environment that makes up who they are. Use language: <em>"Within you is contained an entire country unlike anything else in this universe."</em></li>
+            <li>Guide them to notice the border patrol: How easy or hard is it for others to enter? Have them jot notes.</li>
+            <li>Explore first impressions: climate, urban vs. wild, pace and energy level. Notes.</li>
+            <li>Go deeper into culture: music, foods, activities, unique attractions. Notes.</li>
+            <li>Explore beliefs: what do people here feel about work, religion, sexuality, politics, family? Notes.</li>
+            <li>Who is welcome? Who is not? What behaviour is taboo? How is this land different from everyday reality? Notes.</li>
+            <li>Lift high in the air — see the unexplored places, the locked-down areas, the longed-for places. Notes.</li>
+            <li>Appreciate the land. Let it dissolve. Open eyes and see others as having equally complex lands stretching to infinity within them.</li>
+          </ol>
+        </div>
+        <div class="ex-section"><div class="ex-section-label">Expected Outcome</div><p>Participants gain vivid self-awareness of their internal landscape, including biases, preferences, and edge territories. They develop respect for the complexity within themselves — and by extension, within others.</p></div>
+        <div class="tip-box"><strong>⚠️ Facilitator Tips:</strong> Allow silence between prompts. Don't rush the note-taking. Some participants may discover uncomfortable truths (who is not welcome?). Normalise this. Use bottom-lining in the subsequent interview to keep sharing concise and revelatory.</div>
+      </div>
+    </div>
+
+    <!-- EX2: Pairs Lands Work -->
+    <div class="exercise-card" data-branch="branch1" data-diff="intermediate" data-search="my land your land our land pairs travel visit appreciate import">
+      <div class="ex-header" onclick="toggleCard(this)">
+        <span class="icon">🔧</span>
+        <div class="ex-meta">
+          <h4>My Land, Your Land, Our Land (Pairs)</h4>
+          <div class="tags">
+            <span style="border-color:var(--branch1); color:var(--branch1)">Lands Work</span>
+            <span class="difficulty-tag intermediate">Intermediate</span>
+            <span>Designing the Alliance</span>
+          </div>
+        </div>
+        <span class="toggle">▾</span>
+      </div>
+      <div class="ex-body">
+        <div class="ex-section"><div class="ex-section-label">Purpose</div><p>Enable two people to deeply understand, appreciate, and bridge their different internal worlds — then co-create a shared "Our Land" from the best of both.</p></div>
+        <div class="ex-section"><div class="ex-section-label">When to Use</div><p>Couples in conflict about values; co-founders with different visions; any two-person system where difference has become a source of friction rather than enrichment.</p></div>
+        <div class="ex-section"><div class="ex-section-label">Why It Works</div><p>The travel metaphor bypasses the question of who is "right" and replaces it with curiosity. Physical movement to each land creates embodied empathy. The Our Land phase transforms understanding into co-creation.</p></div>
+        <div class="ex-visual">
+          <div class="ex-visual-label">▸ The Lands Model — Flow of Travel &amp; Import</div>
+          <svg viewBox="0 0 520 380" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="ah2" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#c9a96e"/></marker>
+              <marker id="ah2b" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#7ba6c4"/></marker>
+            </defs>
+            <!-- Our Land (top) -->
+            <circle cx="260" cy="80" r="55" fill="rgba(201,169,110,0.08)" stroke="#c9a96e" stroke-width="1.5"/>
+            <text x="260" y="72" text-anchor="middle" fill="#c9a96e" font-family="Cormorant Garamond, serif" font-size="16" font-weight="700">Our Land</text>
+            <text x="260" y="92" text-anchor="middle" fill="#9e9484" font-family="DM Sans, sans-serif" font-size="9">Co-created · Imports</text>
+            <text x="260" y="104" text-anchor="middle" fill="#9e9484" font-family="DM Sans, sans-serif" font-size="9">from both lands</text>
+            <!-- My Land (bottom-left) -->
+            <circle cx="120" cy="290" r="55" fill="rgba(139,195,127,0.08)" stroke="#8fbf7f" stroke-width="1.5"/>
+            <text x="120" y="282" text-anchor="middle" fill="#8fbf7f" font-family="Cormorant Garamond, serif" font-size="16" font-weight="700">My Land</text>
+            <text x="120" y="300" text-anchor="middle" fill="#9e9484" font-family="DM Sans, sans-serif" font-size="9">Partner A's world</text>
+            <text x="120" y="312" text-anchor="middle" fill="#9e9484" font-family="DM Sans, sans-serif" font-size="9">values · beliefs · rules</text>
+            <!-- Your Land (bottom-right) -->
+            <circle cx="400" cy="290" r="55" fill="rgba(123,166,196,0.08)" stroke="#7ba6c4" stroke-width="1.5"/>
+            <text x="400" y="282" text-anchor="middle" fill="#7ba6c4" font-family="Cormorant Garamond, serif" font-size="16" font-weight="700">Your Land</text>
+            <text x="400" y="300" text-anchor="middle" fill="#9e9484" font-family="DM Sans, sans-serif" font-size="9">Partner B's world</text>
+            <text x="400" y="312" text-anchor="middle" fill="#9e9484" font-family="DM Sans, sans-serif" font-size="9">values · beliefs · rules</text>
+            <!-- Travel arrows (horizontal) -->
+            <line x1="178" y1="280" x2="342" y2="280" stroke="#c9a96e" stroke-width="1.5" stroke-dasharray="6,3" marker-end="url(#ah2)"/>
+            <text x="260" y="273" text-anchor="middle" fill="#8a7448" font-family="DM Sans, sans-serif" font-size="9">A visits B →</text>
+            <line x1="342" y1="302" x2="178" y2="302" stroke="#7ba6c4" stroke-width="1.5" stroke-dasharray="6,3" marker-end="url(#ah2b)"/>
+            <text x="260" y="318" text-anchor="middle" fill="#5a8aaa" font-family="DM Sans, sans-serif" font-size="9">← B visits A</text>
+            <!-- Import arrows (upward) -->
+            <line x1="150" y1="238" x2="230" y2="130" stroke="#8fbf7f" stroke-width="1.5" marker-end="url(#ah2)"/>
+            <text x="170" y="175" text-anchor="middle" fill="#6a9f5f" font-family="DM Sans, sans-serif" font-size="9" transform="rotate(-38,170,175)">import ↑</text>
+            <line x1="370" y1="238" x2="290" y2="130" stroke="#7ba6c4" stroke-width="1.5" marker-end="url(#ah2b)"/>
+            <text x="348" y="175" text-anchor="middle" fill="#5a8aaa" font-family="DM Sans, sans-serif" font-size="9" transform="rotate(38,348,175)">↑ import</text>
+            <!-- Phase labels -->
+            <rect x="15" y="355" width="490" height="20" rx="3" fill="rgba(201,169,110,0.06)"/>
+            <text x="260" y="369" text-anchor="middle" fill="#8a7448" font-family="DM Sans, sans-serif" font-size="9">① Alliance → ② A visits B → ③ B visits A → ④ Both enter Our Land → ⑤ Design agreements</text>
+          </svg>
+        </div>
+        <div class="ex-section"><div class="ex-section-label">Step-by-Step</div>
+          <ol>
+            <li><strong>Name the issue</strong> and name each land. Create an actual physical space for each land plus Our Land.</li>
+            <li><strong>Design the Alliance:</strong> Are both partners willing to put down their baggage? Be good tourists? Stand in Respect, Inquiry, and no right/no wrong? Get explicit agreement.</li>
+            <li><strong>Partner A visits B's land:</strong> A physically moves into B's space. A interviews B with curiosity: <em>"What's important here? What's useful about your position? What does it offer?"</em> A shares what they learned.</li>
+            <li>If A struggles to empathise, return them to their own land to ventilate resistance, then send them back.</li>
+            <li><strong>Partner B visits A's land:</strong> Same process in reverse.</li>
+            <li><strong>Both step into Our Land:</strong> Hold the MetaSkill of Collaboration. Each imports something from the other's land. Explore: <em>"What combines the best of each world? What would you add that neither has? What's available from here?"</em></li>
+            <li>Design a partnership alliance around the issue from the Our Land perspective.</li>
+          </ol>
+        </div>
+        <div class="ex-section"><div class="ex-section-label">Expected Outcome</div><p>Partners experience genuine empathy for each other's worldview. The dynamic shifts from adversarial to collaborative. Concrete agreements emerge from Our Land. Differences become resources rather than threats.</p></div>
+        <div class="tip-box"><strong>⚠️ Facilitator Tips:</strong> Don't attempt if the partnership is in a hot spot — wait for the emotional field to cool. Physical movement matters — actually have them cross a line on the floor. This is about discovery and awareness, not problem-solving. If resistance arises, use it: return to My Land, ventilate, then return to partner's land.</div>
+      </div>
+    </div>
+
+    <!-- EX3: Organizational Lands Work -->
+    <div class="exercise-card" data-branch="branch1" data-diff="advanced" data-search="organizational departments wheel wedge large group administration sales import">
+      <div class="ex-header" onclick="toggleCard(this)">
+        <span class="icon">🔧</span>
+        <div class="ex-meta">
+          <h4>Organizational Lands Work (Large Group)</h4>
+          <div class="tags">
+            <span style="border-color:var(--branch1); color:var(--branch1)">Lands Work</span>
+            <span class="difficulty-tag advanced">Advanced</span>
+            <span>Working with Conflict</span>
+          </div>
+        </div>
+        <span class="toggle">▾</span>
+      </div>
+      <div class="ex-body">
+        <div class="ex-section"><div class="ex-section-label">Purpose</div><p>Build cross-departmental understanding and appreciation in organisations by having every department physically step into every other department's land.</p></div>
+        <div class="ex-section"><div class="ex-section-label">When to Use</div><p>Post-merger integration; inter-departmental conflict; silo-busting initiatives; when departments misunderstand each other's pressures.</p></div>
+        <div class="ex-section"><div class="ex-section-label">Why It Works</div><p>Embodied role-reversal creates understanding that intellectual briefings cannot. The real department members witnessing others empathically portray their world feels deeply validating — sometimes even healing.</p></div>
+        <div class="ex-visual">
+          <div class="ex-visual-label">▸ Floor Layout — Departmental Wheel</div>
+          <svg viewBox="0 0 440 440" xmlns="http://www.w3.org/2000/svg">
+            <!-- Outer circle -->
+            <circle cx="220" cy="220" r="190" fill="none" stroke="#2e2a24" stroke-width="1.5"/>
+            <!-- Wedge lines -->
+            <line x1="220" y1="220" x2="220" y2="30" stroke="#2e2a24" stroke-width="1"/>
+            <line x1="220" y1="220" x2="385" y2="125" stroke="#2e2a24" stroke-width="1"/>
+            <line x1="220" y1="220" x2="385" y2="315" stroke="#2e2a24" stroke-width="1"/>
+            <line x1="220" y1="220" x2="220" y2="410" stroke="#2e2a24" stroke-width="1"/>
+            <line x1="220" y1="220" x2="55" y2="315" stroke="#2e2a24" stroke-width="1"/>
+            <line x1="220" y1="220" x2="55" y2="125" stroke="#2e2a24" stroke-width="1"/>
+            <!-- Department labels -->
+            <text x="220" y="65" text-anchor="middle" fill="#8fbf7f" font-family="DM Sans, sans-serif" font-size="11" font-weight="700">Sales</text>
+            <text x="340" y="140" text-anchor="middle" fill="#7ba6c4" font-family="DM Sans, sans-serif" font-size="11" font-weight="700">Finance</text>
+            <text x="350" y="330" text-anchor="middle" fill="#c47ba6" font-family="DM Sans, sans-serif" font-size="11" font-weight="700">HR</text>
+            <text x="220" y="395" text-anchor="middle" fill="#c4917b" font-family="DM Sans, sans-serif" font-size="11" font-weight="700">Operations</text>
+            <text x="95" y="330" text-anchor="middle" fill="#9b7bc4" font-family="DM Sans, sans-serif" font-size="11" font-weight="700">IT</text>
+            <text x="100" y="140" text-anchor="middle" fill="#7bc4b8" font-family="DM Sans, sans-serif" font-size="11" font-weight="700">Admin</text>
+            <!-- Our Land center -->
+            <circle cx="220" cy="220" r="38" fill="rgba(201,169,110,0.1)" stroke="#c9a96e" stroke-width="1.5"/>
+            <text x="220" y="215" text-anchor="middle" fill="#c9a96e" font-family="Cormorant Garamond, serif" font-size="13" font-weight="700">Our</text>
+            <text x="220" y="231" text-anchor="middle" fill="#c9a96e" font-family="Cormorant Garamond, serif" font-size="13" font-weight="700">Land</text>
+            <!-- Movement arrow (curved) -->
+            <path d="M160,90 C100,130 90,200 120,280" fill="none" stroke="#c9a96e" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <text x="65" y="200" fill="#8a7448" font-family="DM Sans, sans-serif" font-size="9" transform="rotate(-70,65,200)">Everyone rotates →</text>
+            <!-- Legend -->
+            <text x="220" y="432" text-anchor="middle" fill="#7a7264" font-family="DM Sans, sans-serif" font-size="9">Real dept. members step OUT while visitors step IN to embody their land</text>
+          </svg>
+        </div>
+        <div class="ex-section"><div class="ex-section-label">Step-by-Step</div>
+          <ol>
+            <li>Lay out a wheel on the floor with one wedge per department + one empty wedge for Our Land.</li>
+            <li>Each department stands in their wedge and briefly states their position on the disputed issue.</li>
+            <li>Design alliance: get everyone's agreement to wholeheartedly enter other departments and leave their own views at home.</li>
+            <li>Move everyone to one department (e.g., Administration). The real Administration people leave the wedge and observe from outside.</li>
+            <li>Visitors embody that land: <em>"How does it feel to live here? What's most important? What are the challenges? How do you need support from others?"</em></li>
+            <li>Note what to export to Our Land. Ask the real department members: <em>"What did they get right?"</em></li>
+            <li>Rotate through all departments.</li>
+            <li>All move to Our Land. Harvest imports from every land. Build shared agreements. Forward into concrete action — have subcommittees speak from a department other than their own.</li>
+          </ol>
+        </div>
+        <div class="ex-section"><div class="ex-section-label">Expected Outcome</div><p>Genuine understanding and empathy across organisational divides. The sense of being understood and valued — especially powerful for departments that feel misunderstood. Concrete cross-functional action plans.</p></div>
+        <div class="tip-box"><strong>⚠️ Facilitator Tips:</strong> The set-up/alliance is crucial with large groups — get explicit agreement from EVERYONE. Real department members observing from outside is essential for the validation effect. Keep energy moving; this exercise can be lengthy with many departments.</div>
+      </div>
+    </div>
+
+    <!-- EX4: Paper Constellation -->
+    <div class="exercise-card" data-branch="branch7" data-diff="foundational" data-search="paper constellation visual drawing system bonds triangles squares circle redraw">
+      <div class="ex-header" onclick="toggleCard(this)">
+        <span class="icon">🔧</span>
+        <div class="ex-meta">
+          <h4>Paper Constellation (Constellating a System Visually)</h4>
+          <div class="tags">
+            <span style="border-color:var(--branch7); color:var(--branch7)">System Viz</span>
+            <span class="difficulty-tag foundational">Foundational</span>
+            <span>Revealing the System</span>
+          </div>
+        </div>
+        <span class="toggle">▾</span>
+      </div>
+      <div class="ex-body">
+        <div class="ex-section"><div class="ex-section-label">Purpose</div><p>Create a visual "snapshot" of a relationship system on paper — showing who's central, peripheral, or outside; the strength of bonds; and areas of conflict — then redraw toward the desired state.</p></div>
+        <div class="ex-section"><div class="ex-section-label">When to Use</div><p>When you can't physically constellate with bodies; when individuals want to map a complex system alone; when you want multiple system members' views compared.</p></div>
+        <div class="ex-visual">
+          <div class="ex-visual-label">▸ Constellation Symbols &amp; Bond Key</div>
+          <svg viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg">
+            <!-- Symbol legend -->
+            <rect x="10" y="10" width="180" height="130" rx="4" fill="rgba(123,196,184,0.05)" stroke="#7bc4b8" stroke-width="1"/>
+            <text x="100" y="30" text-anchor="middle" fill="#7bc4b8" font-family="DM Sans, sans-serif" font-size="10" font-weight="700">SYMBOLS</text>
+            <!-- Person triangle -->
+            <polygon points="50,55 35,80 65,80" fill="rgba(123,196,184,0.15)" stroke="#7bc4b8" stroke-width="1.2"/>
+            <text x="110" y="72" fill="#d4cabb" font-family="DM Sans, sans-serif" font-size="10">Person</text>
+            <!-- Thing square -->
+            <rect x="35" y="92" width="28" height="28" rx="2" fill="rgba(196,145,123,0.15)" stroke="#c4917b" stroke-width="1.2"/>
+            <text x="110" y="112" fill="#d4cabb" font-family="DM Sans, sans-serif" font-size="10">Thing / Event</text>
+
+            <!-- Bond key -->
+            <rect x="210" y="10" width="180" height="130" rx="4" fill="rgba(201,169,110,0.05)" stroke="#c9a96e" stroke-width="1"/>
+            <text x="300" y="30" text-anchor="middle" fill="#c9a96e" font-family="DM Sans, sans-serif" font-size="10" font-weight="700">BOND TYPES</text>
+            <line x1="230" y1="50" x2="310" y2="50" stroke="#7a7264" stroke-width="1.5" stroke-dasharray="3,3"/>
+            <text x="330" y="54" fill="#d4cabb" font-family="DM Sans, sans-serif" font-size="10">Weak</text>
+            <line x1="230" y1="72" x2="310" y2="72" stroke="#d4cabb" stroke-width="1.5"/>
+            <text x="330" y="76" fill="#d4cabb" font-family="DM Sans, sans-serif" font-size="10">Average</text>
+            <line x1="230" y1="94" x2="310" y2="94" stroke="#c9a96e" stroke-width="3"/>
+            <text x="330" y="98" fill="#d4cabb" font-family="DM Sans, sans-serif" font-size="10">Strong</text>
+            <line x1="230" y1="116" x2="280" y2="116" stroke="#d4cabb" stroke-width="1.5"/>
+            <text x="286" y="120" fill="#c47ba6" font-family="DM Sans, sans-serif" font-size="14" font-weight="700">//</text>
+            <text x="330" y="120" fill="#d4cabb" font-family="DM Sans, sans-serif" font-size="10">Conflict</text>
+
+            <!-- Example constellation -->
+            <rect x="410" y="10" width="180" height="130" rx="4" fill="rgba(155,123,196,0.05)" stroke="#9b7bc4" stroke-width="1"/>
+            <text x="500" y="30" text-anchor="middle" fill="#9b7bc4" font-family="DM Sans, sans-serif" font-size="10" font-weight="700">EXAMPLE</text>
+            <circle cx="500" cy="85" r="50" fill="none" stroke="#2e2a24" stroke-width="1"/>
+            <!-- Members -->
+            <polygon points="480,65 472,78 488,78" fill="rgba(123,196,184,0.2)" stroke="#7bc4b8" stroke-width="1"/>
+            <text x="480" y="60" text-anchor="middle" fill="#7bc4b8" font-family="DM Sans, sans-serif" font-size="7">Me</text>
+            <polygon points="530,80 522,93 538,93" fill="rgba(123,196,184,0.2)" stroke="#7bc4b8" stroke-width="1"/>
+            <text x="545" y="82" fill="#7bc4b8" font-family="DM Sans, sans-serif" font-size="7">Boss</text>
+            <rect x="470" y="100" width="14" height="14" rx="1" fill="rgba(196,145,123,0.2)" stroke="#c4917b" stroke-width="1"/>
+            <text x="477" y="125" text-anchor="middle" fill="#c4917b" font-family="DM Sans, sans-serif" font-size="7">Merger</text>
+            <!-- Bond -->
+            <line x1="484" y1="74" x2="524" y2="83" stroke="#c9a96e" stroke-width="2.5"/>
+            <line x1="484" y1="78" x2="476" y2="100" stroke="#7a7264" stroke-width="1" stroke-dasharray="3,3"/>
+
+            <!-- Process flow below -->
+            <rect x="10" y="160" width="580" height="130" rx="4" fill="rgba(201,169,110,0.04)" stroke="#2e2a24" stroke-width="1"/>
+            <text x="300" y="180" text-anchor="middle" fill="#c9a96e" font-family="DM Sans, sans-serif" font-size="10" font-weight="700">PROCESS FLOW</text>
+            <!-- Step boxes -->
+            <rect x="30" y="195" width="100" height="40" rx="3" fill="#1a1816" stroke="#7bc4b8" stroke-width="1"/>
+            <text x="80" y="212" text-anchor="middle" fill="#7bc4b8" font-family="DM Sans, sans-serif" font-size="9" font-weight="500">① Draw circle</text>
+            <text x="80" y="225" text-anchor="middle" fill="#7a7264" font-family="DM Sans, sans-serif" font-size="8">Place self first</text>
+            <text x="145" y="215" fill="#2e2a24" font-size="14">→</text>
+            <rect x="160" y="195" width="100" height="40" rx="3" fill="#1a1816" stroke="#7bc4b8" stroke-width="1"/>
+            <text x="210" y="212" text-anchor="middle" fill="#7bc4b8" font-family="DM Sans, sans-serif" font-size="9" font-weight="500">② Add members</text>
+            <text x="210" y="225" text-anchor="middle" fill="#7a7264" font-family="DM Sans, sans-serif" font-size="8">△ people □ things</text>
+            <text x="275" y="215" fill="#2e2a24" font-size="14">→</text>
+            <rect x="290" y="195" width="100" height="40" rx="3" fill="#1a1816" stroke="#7bc4b8" stroke-width="1"/>
+            <text x="340" y="212" text-anchor="middle" fill="#7bc4b8" font-family="DM Sans, sans-serif" font-size="9" font-weight="500">③ Draw bonds</text>
+            <text x="340" y="225" text-anchor="middle" fill="#7a7264" font-family="DM Sans, sans-serif" font-size="8">weak/strong/conflict</text>
+            <text x="405" y="215" fill="#2e2a24" font-size="14">→</text>
+            <rect x="420" y="195" width="100" height="40" rx="3" fill="#1a1816" stroke="#c9a96e" stroke-width="1"/>
+            <text x="470" y="212" text-anchor="middle" fill="#c9a96e" font-family="DM Sans, sans-serif" font-size="9" font-weight="500">④ Reflect &amp;</text>
+            <text x="470" y="225" text-anchor="middle" fill="#c9a96e" font-family="DM Sans, sans-serif" font-size="9" font-weight="500">REDRAW desired</text>
+            <text x="300" y="270" text-anchor="middle" fill="#8a7448" font-family="DM Sans, sans-serif" font-size="9" font-style="italic">The gap between "as is" and "desired" = your coaching roadmap</text>
+          </svg>
+        </div>
+        <div class="ex-section"><div class="ex-section-label">Step-by-Step</div>
+          <ol>
+            <li>Draw a large circle representing the relationship system.</li>
+            <li>Client places themself first: at the centre or periphery. Use triangles for people, squares for things/events.</li>
+            <li>Place other system members. If a consultant, place self LAST.</li>
+            <li>Connect with bond lines: dotted = weak, single = average, double = strong, // = conflict.</li>
+            <li>Step back and reflect: <em>"What are you learning? What needs to change?"</em></li>
+            <li>Redraw the system on fresh paper as desired.</li>
+            <li>Commit to at least one concrete action step toward the new system.</li>
+          </ol>
+        </div>
+        <div class="ex-section"><div class="ex-section-label">Expected Outcome</div><p>A meta-view of system dynamics that reveals patterns invisible from inside the system. The gap between "as is" and "desired" becomes a clear coaching roadmap.</p></div>
+        <div class="tip-box"><strong>⚠️ Facilitator Tips:</strong> Keep it simple — too many bond lines become confusing. Start with the next most important person. Non-human members (events, forces) can be powerfully revealing. Have each partner draw separately then compare if working with a couple.</div>
+      </div>
+    </div>
+
+    <!-- EX5: Working with Outer Roles -->
+    <div class="exercise-card" data-branch="branch3" data-diff="foundational" data-search="outer role coaching educate functions brainstorm alignment behavioral contract">
+      <div class="ex-header" onclick="toggleCard(this)">
+        <span class="icon">🔧</span>
+        <div class="ex-meta">
+          <h4>Working with Outer Roles</h4>
+          <div class="tags">
+            <span style="border-color:var(--branch3); color:var(--branch3)">Outer Roles</span>
+            <span class="difficulty-tag foundational">Foundational</span>
+            <span>Designing the Alliance</span>
+          </div>
+        </div>
+        <span class="toggle">▾</span>
+      </div>
+      <div class="ex-body">
+        <div class="ex-section"><div class="ex-section-label">Purpose</div><p>Resolve task-level role problems (nausea, confusion, poor fit) by educating clients that roles are functions and creatively re-populating them.</p></div>
+        <div class="ex-visual">
+          <div class="ex-visual-label">▸ Diagnosing Outer Role Issues + Strata Awareness</div>
+          <svg viewBox="0 0 600 260" xmlns="http://www.w3.org/2000/svg">
+            <!-- Four issue types -->
+            <rect x="10" y="10" width="130" height="65" rx="4" fill="rgba(143,191,127,0.08)" stroke="#8fbf7f" stroke-width="1.2"/>
+            <text x="75" y="32" text-anchor="middle" fill="#8fbf7f" font-family="Cormorant Garamond, serif" font-size="12" font-weight="600">Role Nausea</text>
+            <text x="75" y="48" text-anchor="middle" fill="#9e9484" font-family="DM Sans, sans-serif" font-size="8">"I'm sick of always</text>
+            <text x="75" y="59" text-anchor="middle" fill="#9e9484" font-family="DM Sans, sans-serif" font-size="8">being the one who…"</text>
+
+            <rect x="155" y="10" width="130" height="65" rx="4" fill="rgba(143,191,127,0.08)" stroke="#8fbf7f" stroke-width="1.2"/>
+            <text x="220" y="32" text-anchor="middle" fill="#8fbf7f" font-family="Cormorant Garamond, serif" font-size="12" font-weight="600">Role Confusion</text>
+            <text x="220" y="48" text-anchor="middle" fill="#9e9484" font-family="DM Sans, sans-serif" font-size="8">"That's not my job!"</text>
+            <text x="220" y="59" text-anchor="middle" fill="#9e9484" font-family="DM Sans, sans-serif" font-size="8">Unclear expectations</text>
+
+            <rect x="300" y="10" width="130" height="65" rx="4" fill="rgba(143,191,127,0.08)" stroke="#8fbf7f" stroke-width="1.2"/>
+            <text x="365" y="32" text-anchor="middle" fill="#8fbf7f" font-family="Cormorant Garamond, serif" font-size="12" font-weight="600">New Roles</text>
+            <text x="365" y="48" text-anchor="middle" fill="#9e9484" font-family="DM Sans, sans-serif" font-size="8">System outgrew its</text>
+            <text x="365" y="59" text-anchor="middle" fill="#9e9484" font-family="DM Sans, sans-serif" font-size="8">current structure</text>
+
+            <rect x="445" y="10" width="145" height="65" rx="4" fill="rgba(143,191,127,0.08)" stroke="#8fbf7f" stroke-width="1.2"/>
+            <text x="517" y="32" text-anchor="middle" fill="#8fbf7f" font-family="Cormorant Garamond, serif" font-size="12" font-weight="600">Poorly Occupied</text>
+            <text x="517" y="48" text-anchor="middle" fill="#9e9484" font-family="DM Sans, sans-serif" font-size="8">Wrong person or</text>
+            <text x="517" y="59" text-anchor="middle" fill="#9e9484" font-family="DM Sans, sans-serif" font-size="8">outdated role</text>
+
+            <!-- Arrow down to strata -->
+            <text x="300" y="96" text-anchor="middle" fill="#c9a96e" font-family="DM Sans, sans-serif" font-size="10" font-weight="600">↓ If unresolved, look deeper ↓</text>
+
+            <!-- Strata layers -->
+            <rect x="80" y="110" width="440" height="32" rx="3" fill="rgba(143,191,127,0.12)" stroke="#8fbf7f" stroke-width="1"/>
+            <text x="300" y="130" text-anchor="middle" fill="#8fbf7f" font-family="DM Sans, sans-serif" font-size="11" font-weight="700">OUTER ROLES — tasks, jobs, who does what</text>
+
+            <rect x="80" y="147" width="440" height="32" rx="3" fill="rgba(196,123,166,0.12)" stroke="#c47ba6" stroke-width="1"/>
+            <text x="300" y="167" text-anchor="middle" fill="#c47ba6" font-family="DM Sans, sans-serif" font-size="11" font-weight="700">INNER ROLES — emotional functions, polarities</text>
+
+            <rect x="80" y="184" width="440" height="32" rx="3" fill="rgba(196,145,123,0.12)" stroke="#c4917b" stroke-width="1"/>
+            <text x="300" y="204" text-anchor="middle" fill="#c4917b" font-family="DM Sans, sans-serif" font-size="11" font-weight="700">SECRET ROLES — sub-personalities, triggered selves</text>
+
+            <rect x="80" y="221" width="440" height="32" rx="3" fill="rgba(155,123,196,0.12)" stroke="#9b7bc4" stroke-width="1"/>
+            <text x="300" y="241" text-anchor="middle" fill="#9b7bc4" font-family="DM Sans, sans-serif" font-size="11" font-weight="700">GHOST ROLES — invisible presences, time spirits</text>
+
+            <!-- Depth arrow -->
+            <text x="55" y="185" text-anchor="middle" fill="#7a7264" font-family="DM Sans, sans-serif" font-size="20">⬇</text>
+            <text x="555" y="163" text-anchor="middle" fill="#7a7264" font-family="DM Sans, sans-serif" font-size="9" transform="rotate(90,555,163)">deeper strata →</text>
+          </svg>
+        </div>
+        <div class="ex-section"><div class="ex-section-label">Step-by-Step</div>
+          <ol>
+            <li>Get agreement: MetaSkill of Collaboration.</li>
+            <li>Identify the type of role problem (confusion, nausea, new role needed, poorly occupied).</li>
+            <li>Educate: roles are functions, not people.</li>
+            <li>Brainstorm creatively — coach takes active role. Have they considered outside help? Rotation? Delegation?</li>
+            <li>Do alignment coaching. Design partnership alliance for the new plan.</li>
+            <li>Use behavioral contract or requesting so everyone knows who does what.</li>
+            <li>Keep clients accountable. If the issue fails to resolve or recycles, look to a deeper strata.</li>
+          </ol>
+        </div>
+        <div class="ex-section"><div class="ex-section-label">Expected Outcome</div><p>Clear, agreed-upon role distribution. Reduced resentment. If it doesn't resolve, that's diagnostic — it signals deeper role layers at work.</p></div>
+        <div class="tip-box"><strong>⚠️ Facilitator Tips:</strong> Outer roles are the most common presenting issue and the most straightforward to coach. But they're often the tip of the iceberg. If the issue recycles after good outer-role work, always look deeper.</div>
+      </div>
+    </div>
+
+    <!-- EX6: Working with Inner Roles -->
+    <div class="exercise-card" data-branch="branch4" data-diff="intermediate" data-search="inner role coaching vacate coat put out front appreciate function polar opposite">
+      <div class="ex-header" onclick="toggleCard(this)">
+        <span class="icon">🔧</span>
+        <div class="ex-meta">
+          <h4>Working with Inner Roles</h4>
+          <div class="tags">
+            <span style="border-color:var(--branch4); color:var(--branch4)">Inner Roles</span>
+            <span class="difficulty-tag intermediate">Intermediate</span>
+            <span>Working with Conflict</span>
+          </div>
+        </div>
+        <span class="toggle">▾</span>
+      </div>
+      <div class="ex-body">
+        <div class="ex-section"><div class="ex-section-label">Purpose</div><p>Surface and rebalance the emotional-maintenance roles in a system by naming them, separating them from the people, and finding more flexible ways to populate them.</p></div>
+        <div class="ex-visual">
+          <div class="ex-visual-label">▸ The "Coat" Technique — Vacating &amp; Examining Roles Together</div>
+          <svg viewBox="0 0 620 190" xmlns="http://www.w3.org/2000/svg">
+            <!-- Phase 1: Wearing the coat -->
+            <rect x="10" y="10" width="140" height="170" rx="4" fill="rgba(196,123,166,0.05)" stroke="#c47ba6" stroke-width="1"/>
+            <text x="80" y="30" text-anchor="middle" fill="#c47ba6" font-family="DM Sans, sans-serif" font-size="9" font-weight="700">BEFORE: Blended</text>
+            <!-- Person with coat on -->
+            <circle cx="80" cy="80" r="20" fill="rgba(196,123,166,0.2)" stroke="#c47ba6" stroke-width="1.5"/>
+            <text x="80" y="84" text-anchor="middle" fill="#c47ba6" font-family="DM Sans, sans-serif" font-size="9">A</text>
+            <rect x="60" y="104" width="40" height="18" rx="2" fill="rgba(196,123,166,0.3)" stroke="#c47ba6" stroke-width="1"/>
+            <text x="80" y="116" text-anchor="middle" fill="#e8dcc8" font-family="DM Sans, sans-serif" font-size="7">ROLE</text>
+            <text x="80" y="150" text-anchor="middle" fill="#7a7264" font-family="DM Sans, sans-serif" font-size="8">Person = Role</text>
+            <text x="80" y="162" text-anchor="middle" fill="#7a7264" font-family="DM Sans, sans-serif" font-size="8">(fused, rigid)</text>
+
+            <!-- Arrow -->
+            <text x="170" y="95" fill="#c9a96e" font-size="20">→</text>
+
+            <!-- Phase 2: Taking coat off -->
+            <rect x="195" y="10" width="200" height="170" rx="4" fill="rgba(201,169,110,0.05)" stroke="#c9a96e" stroke-width="1"/>
+            <text x="295" y="30" text-anchor="middle" fill="#c9a96e" font-family="DM Sans, sans-serif" font-size="9" font-weight="700">VACATE: "Take it off like a coat"</text>
+            <!-- Person without coat -->
+            <circle cx="245" cy="85" r="20" fill="rgba(143,191,127,0.15)" stroke="#8fbf7f" stroke-width="1.5"/>
+            <text x="245" y="89" text-anchor="middle" fill="#8fbf7f" font-family="DM Sans, sans-serif" font-size="9">A</text>
+            <!-- Coat out front -->
+            <rect x="310" y="72" width="50" height="26" rx="3" fill="rgba(196,123,166,0.2)" stroke="#c47ba6" stroke-width="1.2" stroke-dasharray="3,2"/>
+            <text x="335" y="89" text-anchor="middle" fill="#c47ba6" font-family="DM Sans, sans-serif" font-size="8">ROLE</text>
+            <text x="335" y="55" text-anchor="middle" fill="#7a7264" font-family="DM Sans, sans-serif" font-size="7">"over there"</text>
+            <!-- Dotted line -->
+            <line x1="266" y1="85" x2="308" y2="85" stroke="#c9a96e" stroke-width="1" stroke-dasharray="3,3"/>
+            <text x="295" y="140" text-anchor="middle" fill="#7a7264" font-family="DM Sans, sans-serif" font-size="8">Person ≠ Role</text>
+            <text x="295" y="155" text-anchor="middle" fill="#7a7264" font-family="DM Sans, sans-serif" font-size="8">(separated, can examine)</text>
+
+            <!-- Arrow -->
+            <text x="410" y="95" fill="#c9a96e" font-size="20">→</text>
+
+            <!-- Phase 3: Team looking at role -->
+            <rect x="435" y="10" width="175" height="170" rx="4" fill="rgba(143,191,127,0.05)" stroke="#8fbf7f" stroke-width="1"/>
+            <text x="522" y="30" text-anchor="middle" fill="#8fbf7f" font-family="DM Sans, sans-serif" font-size="9" font-weight="700">TEAM: Discuss as allies</text>
+            <circle cx="485" cy="90" r="16" fill="rgba(143,191,127,0.15)" stroke="#8fbf7f" stroke-width="1"/>
+            <text x="485" y="94" text-anchor="middle" fill="#8fbf7f" font-family="DM Sans, sans-serif" font-size="8">A</text>
+            <circle cx="560" cy="90" r="16" fill="rgba(123,166,196,0.15)" stroke="#7ba6c4" stroke-width="1"/>
+            <text x="560" y="94" text-anchor="middle" fill="#7ba6c4" font-family="DM Sans, sans-serif" font-size="8">B</text>
+            <rect x="502" y="55" width="38" height="18" rx="2" fill="rgba(196,123,166,0.15)" stroke="#c47ba6" stroke-width="1" stroke-dasharray="3,2"/>
+            <text x="521" y="67" text-anchor="middle" fill="#c47ba6" font-family="DM Sans, sans-serif" font-size="7">ROLE</text>
+            <line x1="497" y1="78" x2="512" y2="72" stroke="#8fbf7f" stroke-width="1" stroke-dasharray="2,2"/>
+            <line x1="548" y1="78" x2="533" y2="72" stroke="#7ba6c4" stroke-width="1" stroke-dasharray="2,2"/>
+            <text x="522" y="140" text-anchor="middle" fill="#7a7264" font-family="DM Sans, sans-serif" font-size="8">Both look at role together</text>
+            <text x="522" y="155" text-anchor="middle" fill="#7a7264" font-family="DM Sans, sans-serif" font-size="8">How to re-populate?</text>
+          </svg>
+        </div>
+        <div class="ex-section"><div class="ex-section-label">Step-by-Step</div>
+          <ol>
+            <li>Get agreement: MetaSkills of Respect and Collaboration.</li>
+            <li>Draw out behaviours being discussed without judgment. Name the inner role and its function.</li>
+            <li>Educate: inner roles are necessary system functions, not personal flaws. Separate role from unskillful behaviour.</li>
+            <li>Each partner names one thing useful about the other's role. Appreciate its function.</li>
+            <li>Vacate roles: <em>"Imagine taking that role off like a coat and placing it out in front of you."</em> What does it feel like? The role is now separate.</li>
+            <li>As a team, discuss: can roles be populated differently? Traded? Handled more skillfully? (A role can't simply be removed — someone will fill it.)</li>
+            <li>Behavioral contract, requests, and accountability steps.</li>
+          </ol>
+        </div>
+        <div class="ex-section"><div class="ex-section-label">Expected Outcome</div><p>Partners stop identifying each other with their roles. The system gains flexibility in how emotional needs are met. Reduced blame and polarisation.</p></div>
+        <div class="tip-box"><strong>⚠️ Facilitator Tips:</strong> Vacating a role may trigger an edge — especially if the partner fears the role won't be filled. Honour the fear and "kiss the client over the edge." Separate the useful function from unskillful execution (e.g., initiating conflict is useful; doing it with a harsh start-up is not).</div>
+      </div>
+    </div>
+
+    <!-- EX7: Mansion Visualization -->
+    <div class="exercise-card" data-branch="branch5" data-diff="intermediate" data-search="mansion visualization dwelling rooms professional outrageous hidden positive secret selves discover">
+      <div class="ex-header" onclick="toggleCard(this)">
+        <span class="icon">🔧</span>
+        <div class="ex-meta">
+          <h4>Mansion Visualization (Discovering Secret Selves)</h4>
+          <div class="tags">
+            <span style="border-color:var(--branch5); color:var(--branch5)">Secret Roles</span>
+            <span class="difficulty-tag intermediate">Intermediate</span>
+            <span>Revealing the System</span>
+          </div>
+        </div>
+        <span class="toggle">▾</span>
+      </div>
+      <div class="ex-body">
+        <div class="ex-section"><div class="ex-section-label">Purpose</div><p>Guide clients into a vivid inner exploration of their multiple selves — professional, outrageous, secret/hidden, and a positive self eager for more expression — to expand their internal range and relationship capacity.</p></div>
+        <div class="ex-visual">
+          <div class="ex-visual-label">▸ The Interior Mansion — Rooms of the Self</div>
+          <svg viewBox="0 0 560 300" xmlns="http://www.w3.org/2000/svg">
+            <!-- Mansion outline -->
+            <rect x="80" y="50" width="400" height="210" rx="4" fill="rgba(196,145,123,0.04)" stroke="#c4917b" stroke-width="1.5"/>
+            <!-- Roof -->
+            <polygon points="80,50 280,10 480,50" fill="rgba(196,145,123,0.06)" stroke="#c4917b" stroke-width="1.2"/>
+            <text x="280" y="38" text-anchor="middle" fill="#c4917b" font-family="Cormorant Garamond, serif" font-size="12" font-weight="600">MY MANSION</text>
+            <!-- Door / Front room -->
+            <rect x="240" y="200" width="80" height="60" rx="2" fill="rgba(201,169,110,0.1)" stroke="#c9a96e" stroke-width="1.2"/>
+            <text x="280" y="225" text-anchor="middle" fill="#c9a96e" font-family="DM Sans, sans-serif" font-size="9" font-weight="600">Front Room</text>
+            <text x="280" y="238" text-anchor="middle" fill="#7a7264" font-family="DM Sans, sans-serif" font-size="8">Adult Self</text>
+            <text x="280" y="250" text-anchor="middle" fill="#7a7264" font-family="DM Sans, sans-serif" font-size="8">🚪 Entry</text>
+            <!-- Professional room -->
+            <rect x="95" y="65" width="110" height="60" rx="3" fill="rgba(143,191,127,0.08)" stroke="#8fbf7f" stroke-width="1"/>
+            <text x="150" y="85" text-anchor="middle" fill="#8fbf7f" font-family="DM Sans, sans-serif" font-size="9" font-weight="600">Professional Self</text>
+            <text x="150" y="100" text-anchor="middle" fill="#7a7264" font-family="DM Sans, sans-serif" font-size="8">💼 Competence</text>
+            <text x="150" y="113" text-anchor="middle" fill="#7a7264" font-family="DM Sans, sans-serif" font-size="8">Skills · Mastery</text>
+            <!-- Outrageous room -->
+            <rect x="355" y="65" width="110" height="60" rx="3" fill="rgba(196,123,166,0.08)" stroke="#c47ba6" stroke-width="1"/>
+            <text x="410" y="85" text-anchor="middle" fill="#c47ba6" font-family="DM Sans, sans-serif" font-size="9" font-weight="600">Outrageous Self</text>
+            <text x="410" y="100" text-anchor="middle" fill="#7a7264" font-family="DM Sans, sans-serif" font-size="8">🎭 Wild energy</text>
+            <text x="410" y="113" text-anchor="middle" fill="#7a7264" font-family="DM Sans, sans-serif" font-size="8">Hidden or known</text>
+            <!-- Hidden/Secret room (darker) -->
+            <rect x="95" y="140" width="110" height="55" rx="3" fill="rgba(155,123,196,0.08)" stroke="#9b7bc4" stroke-width="1"/>
+            <text x="150" y="160" text-anchor="middle" fill="#9b7bc4" font-family="DM Sans, sans-serif" font-size="9" font-weight="600">Secret Self</text>
+            <text x="150" y="175" text-anchor="middle" fill="#7a7264" font-family="DM Sans, sans-serif" font-size="8">🔒 Locked away</text>
+            <text x="150" y="187" text-anchor="middle" fill="#7a7264" font-family="DM Sans, sans-serif" font-size="8">Private</text>
+            <!-- Positive eager room -->
+            <rect x="355" y="140" width="110" height="55" rx="3" fill="rgba(123,196,184,0.08)" stroke="#7bc4b8" stroke-width="1"/>
+            <text x="410" y="160" text-anchor="middle" fill="#7bc4b8" font-family="DM Sans, sans-serif" font-size="9" font-weight="600">Positive Self</text>
+            <text x="410" y="175" text-anchor="middle" fill="#7a7264" font-family="DM Sans, sans-serif" font-size="8">✨ Eager to emerge</text>
+            <text x="410" y="187" text-anchor="middle" fill="#7a7264" font-family="DM Sans, sans-serif" font-size="8">Stays home in rel.</text>
+            <!-- More rooms hint -->
+            <text x="270" y="155" text-anchor="middle" fill="#7a7264" font-family="DM Sans, sans-serif" font-size="22">…</text>
+            <text x="270" y="175" text-anchor="middle" fill="#7a7264" font-family="DM Sans, sans-serif" font-size="8">Many more</text>
+            <text x="270" y="186" text-anchor="middle" fill="#7a7264" font-family="DM Sans, sans-serif" font-size="8">rooms</text>
+            <!-- Annotation -->
+            <text x="280" y="285" text-anchor="middle" fill="#8a7448" font-family="DM Sans, sans-serif" font-size="9" font-style="italic">Enter as your body-age-today adult. Visit each room. Choose one positive self to bring out.</text>
+          </svg>
+        </div>
+        <div class="ex-section"><div class="ex-section-label">Step-by-Step</div>
+          <ol>
+            <li>Relaxation induction: comfortable position, deep breaths, eyes closed. Emerge into My Land.</li>
+            <li>Focus on a dwelling/mansion within My Land — spacious enough for all selves. Notice its location, size, style. Notes.</li>
+            <li>Enter as your body-age-today adult self. Look around the front room. Notes.</li>
+            <li>Visit <strong>the professional self</strong>'s room. What does it look like? What does this self love? Notes.</li>
+            <li>Visit <strong>the most outrageous self</strong>. What goes on here? What are the surroundings like? Notes.</li>
+            <li>Visit <strong>a most secret, hidden self</strong>. Who is locked away carefully? What goes on between you and that part? Notes.</li>
+            <li>Visit <strong>a positive self eager for more relationship</strong>. Who stays home when you're in relationship? What would it offer if you let it out? Notes.</li>
+            <li>Choose one positive self to come out and play more in the world. Notice who tries to get your attention.</li>
+            <li>Say goodbye to the mansion. Return to the room. Make final notes.</li>
+          </ol>
+        </div>
+        <div class="ex-section"><div class="ex-section-label">Expected Outcome</div><p>A rich internal map of sub-personalities. Identification of marginalized selves with untapped gifts. A chosen positive self to develop further. Foundation for all subsequent secret selves coaching.</p></div>
+        <div class="tip-box"><strong>⚠️ Facilitator Tips:</strong> Allow choice about what to share publicly. The hidden self is private. Give generous time for note-taking. Follow with an unfolding exercise where the chosen positive self gets embodied and named.</div>
+      </div>
+    </div>
+
+    <!-- EX8: Unfolding Positive Secret Aspects -->
+    <div class="exercise-card" data-branch="branch5" data-diff="intermediate" data-search="unfolding positive secret aspect essence energy embody name forward action">
+      <div class="ex-header" onclick="toggleCard(this)">
+        <span class="icon">🔧</span>
+        <div class="ex-meta">
+          <h4>Unfolding the Wisdom of a Secret Self</h4>
+          <div class="tags">
+            <span style="border-color:var(--branch5); color:var(--branch5)">Secret Roles</span>
+            <span class="difficulty-tag intermediate">Intermediate</span>
+            <span>Revealing the System</span>
+          </div>
+        </div>
+        <span class="toggle">▾</span>
+      </div>
+      <div class="ex-body">
+        <div class="ex-section"><div class="ex-section-label">Purpose</div><p>Take a positive secret self from visualization to embodied reality — discovering its essence energy and creating a forward action plan to develop it.</p></div>
+        <div class="ex-visual">
+          <div class="ex-visual-label">▸ From Visualization to Embodied Essence</div>
+          <svg viewBox="0 0 600 120" xmlns="http://www.w3.org/2000/svg">
+            <defs><marker id="ah8" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#c4917b"/></marker></defs>
+            <rect x="10" y="25" width="95" height="65" rx="4" fill="rgba(196,145,123,0.08)" stroke="#c4917b" stroke-width="1.2"/>
+            <text x="57" y="50" text-anchor="middle" fill="#c4917b" font-family="DM Sans, sans-serif" font-size="10" font-weight="600">① Visualize</text>
+            <text x="57" y="65" text-anchor="middle" fill="#7a7264" font-family="DM Sans, sans-serif" font-size="8">See the secret self</text>
+            <text x="57" y="77" text-anchor="middle" fill="#7a7264" font-family="DM Sans, sans-serif" font-size="8">vividly</text>
+            <line x1="110" y1="57" x2="130" y2="57" stroke="#c4917b" stroke-width="1.5" marker-end="url(#ah8)"/>
+
+            <rect x="135" y="25" width="95" height="65" rx="4" fill="rgba(196,145,123,0.08)" stroke="#c4917b" stroke-width="1.2"/>
+            <text x="182" y="50" text-anchor="middle" fill="#c4917b" font-family="DM Sans, sans-serif" font-size="10" font-weight="600">② Embody</text>
+            <text x="182" y="65" text-anchor="middle" fill="#7a7264" font-family="DM Sans, sans-serif" font-size="8">Walk · Sound</text>
+            <text x="182" y="77" text-anchor="middle" fill="#7a7264" font-family="DM Sans, sans-serif" font-size="8">Move · Feel</text>
+            <line x1="235" y1="57" x2="255" y2="57" stroke="#c4917b" stroke-width="1.5" marker-end="url(#ah8)"/>
+
+            <rect x="260" y="25" width="95" height="65" rx="4" fill="rgba(201,169,110,0.1)" stroke="#c9a96e" stroke-width="1.5"/>
+            <text x="307" y="47" text-anchor="middle" fill="#c9a96e" font-family="DM Sans, sans-serif" font-size="10" font-weight="700">③ Essence</text>
+            <text x="307" y="62" text-anchor="middle" fill="#c9a96e" font-family="DM Sans, sans-serif" font-size="10" font-weight="700">Energy</text>
+            <text x="307" y="77" text-anchor="middle" fill="#7a7264" font-family="DM Sans, sans-serif" font-size="8">Core gift distilled</text>
+            <line x1="360" y1="57" x2="380" y2="57" stroke="#c4917b" stroke-width="1.5" marker-end="url(#ah8)"/>
+
+            <rect x="385" y="25" width="95" height="65" rx="4" fill="rgba(196,145,123,0.08)" stroke="#c4917b" stroke-width="1.2"/>
+            <text x="432" y="50" text-anchor="middle" fill="#c4917b" font-family="DM Sans, sans-serif" font-size="10" font-weight="600">④ Name It</text>
+            <text x="432" y="65" text-anchor="middle" fill="#7a7264" font-family="DM Sans, sans-serif" font-size="8">Give the self</text>
+            <text x="432" y="77" text-anchor="middle" fill="#7a7264" font-family="DM Sans, sans-serif" font-size="8">an identity</text>
+            <line x1="485" y1="57" x2="505" y2="57" stroke="#c4917b" stroke-width="1.5" marker-end="url(#ah8)"/>
+
+            <rect x="510" y="25" width="80" height="65" rx="4" fill="rgba(143,191,127,0.08)" stroke="#8fbf7f" stroke-width="1.2"/>
+            <text x="550" y="47" text-anchor="middle" fill="#8fbf7f" font-family="DM Sans, sans-serif" font-size="10" font-weight="600">⑤ Action</text>
+            <text x="550" y="65" text-anchor="middle" fill="#7a7264" font-family="DM Sans, sans-serif" font-size="8">Develop it</text>
+            <text x="550" y="77" text-anchor="middle" fill="#7a7264" font-family="DM Sans, sans-serif" font-size="8">in the world</text>
+
+            <text x="300" y="112" text-anchor="middle" fill="#8a7448" font-family="DM Sans, sans-serif" font-size="9" font-style="italic">Multi-channel: movement + visual + sound + body sensation = embodied access</text>
+          </svg>
+        </div>
+        <div class="ex-section"><div class="ex-section-label">Step-by-Step</div>
+          <ol>
+            <li>Reconnect with the chosen positive part. Visualize it vividly.</li>
+            <li>Embody it multi-channelly: walk like it, make sounds, find its movement, feel its body sensations.</li>
+            <li>Find its essence energy: <em>"What's available from here? How would it inform your relationships?"</em></li>
+            <li>Give it a name.</li>
+            <li>Forward action: What's one concrete step to develop that part further?</li>
+          </ol>
+        </div>
+        <div class="ex-section"><div class="ex-section-label">Expected Outcome</div><p>A named inner ally with embodied access. Expanded range of being. A practical action step for integration into daily life and relationships.</p></div>
+        <div class="tip-box"><strong>⚠️ Facilitator Tips:</strong> Aspects can be shy — you may need to coax them forth. Other times, they'll roar out. Go for essence over content — it's the concentrated energy that matters, not the story.</div>
+      </div>
+    </div>
+
+    <!-- EX9: De-triggering -->
+    <div class="exercise-card" data-branch="branch5" data-diff="advanced" data-search="de-triggering adult self separate dialogue align negotiate safe place stand down">
+      <div class="ex-header" onclick="toggleCard(this)">
+        <span class="icon">🔧</span>
+        <div class="ex-meta">
+          <h4>De-triggering &amp; Aligning with Secret Selves</h4>
+          <div class="tags">
+            <span style="border-color:var(--branch5); color:var(--branch5)">Secret Roles</span>
+            <span class="difficulty-tag advanced">Advanced</span>
+            <span>Working with Conflict</span>
+          </div>
+        </div>
+        <span class="toggle">▾</span>
+      </div>
+      <div class="ex-body">
+        <div class="ex-section"><div class="ex-section-label">Purpose</div><p>Help a client regain executive function by creating an adult-to-triggered-self relationship: identifying, externalising, dialoguing with, and realigning with the triggered part.</p></div>
+        <div class="ex-visual">
+          <div class="ex-visual-label">▸ Triggering → De-triggering: Restoring the Adult Self</div>
+          <svg viewBox="0 0 640 200" xmlns="http://www.w3.org/2000/svg">
+            <!-- TRIGGERED STATE -->
+            <rect x="10" y="10" width="190" height="180" rx="4" fill="rgba(196,80,80,0.05)" stroke="#c45050" stroke-width="1.2"/>
+            <text x="105" y="28" text-anchor="middle" fill="#c45050" font-family="DM Sans, sans-serif" font-size="9" font-weight="700">⚡ TRIGGERED STATE</text>
+            <!-- Mansion mini -->
+            <rect x="30" y="40" width="150" height="100" rx="3" fill="rgba(196,145,123,0.05)" stroke="#c4917b" stroke-width="0.8"/>
+            <!-- Cellar self bursting out -->
+            <circle cx="70" cy="110" r="14" fill="rgba(196,80,80,0.2)" stroke="#c45050" stroke-width="1.5"/>
+            <text x="70" y="114" text-anchor="middle" fill="#c45050" font-family="DM Sans, sans-serif" font-size="7" font-weight="700">TRIG</text>
+            <!-- Arrow rushing to door -->
+            <path d="M84,105 C110,80 120,60 130,55" fill="none" stroke="#c45050" stroke-width="1.5" stroke-dasharray="3,2"/>
+            <text x="125" y="50" fill="#c45050" font-family="DM Sans, sans-serif" font-size="7">🚨 Takes over!</text>
+            <!-- Adult pushed aside -->
+            <circle cx="155" cy="110" r="12" fill="rgba(143,191,127,0.1)" stroke="#8fbf7f" stroke-width="0.8" stroke-dasharray="3,2"/>
+            <text x="155" y="114" text-anchor="middle" fill="#7a7264" font-family="DM Sans, sans-serif" font-size="7">Adult</text>
+            <text x="155" y="132" text-anchor="middle" fill="#7a7264" font-family="DM Sans, sans-serif" font-size="7">(pushed aside)</text>
+            <text x="105" y="165" text-anchor="middle" fill="#9e9484" font-family="DM Sans, sans-serif" font-size="8">De-skilled · Out of control</text>
+            <text x="105" y="178" text-anchor="middle" fill="#9e9484" font-family="DM Sans, sans-serif" font-size="8">Feelings disproportionate</text>
+
+            <!-- Arrow -->
+            <text x="218" y="100" fill="#c9a96e" font-size="22">→</text>
+
+            <!-- DE-TRIGGERING PROCESS -->
+            <rect x="240" y="10" width="190" height="180" rx="4" fill="rgba(201,169,110,0.05)" stroke="#c9a96e" stroke-width="1.2"/>
+            <text x="335" y="28" text-anchor="middle" fill="#c9a96e" font-family="DM Sans, sans-serif" font-size="9" font-weight="700">🔄 SEPARATE &amp; DIALOGUE</text>
+            <!-- Adult standing firm -->
+            <circle cx="290" cy="90" r="18" fill="rgba(143,191,127,0.15)" stroke="#8fbf7f" stroke-width="1.5"/>
+            <text x="290" y="86" text-anchor="middle" fill="#8fbf7f" font-family="DM Sans, sans-serif" font-size="8" font-weight="600">Adult</text>
+            <text x="290" y="97" text-anchor="middle" fill="#8fbf7f" font-family="DM Sans, sans-serif" font-size="8" font-weight="600">Self</text>
+            <!-- Triggered self externalized -->
+            <circle cx="385" cy="90" r="16" fill="rgba(196,145,123,0.15)" stroke="#c4917b" stroke-width="1.2"/>
+            <text x="385" y="94" text-anchor="middle" fill="#c4917b" font-family="DM Sans, sans-serif" font-size="7">Trig</text>
+            <text x="385" y="72" text-anchor="middle" fill="#7a7264" font-family="DM Sans, sans-serif" font-size="7">"over there"</text>
+            <!-- Dialogue arrows -->
+            <line x1="310" y1="84" x2="367" y2="84" stroke="#c9a96e" stroke-width="1" stroke-dasharray="3,2"/>
+            <line x1="367" y1="96" x2="310" y2="96" stroke="#c9a96e" stroke-width="1" stroke-dasharray="3,2"/>
+            <text x="338" y="80" text-anchor="middle" fill="#8a7448" font-family="DM Sans, sans-serif" font-size="7">Why are you here?</text>
+            <text x="338" y="110" text-anchor="middle" fill="#8a7448" font-family="DM Sans, sans-serif" font-size="7">What do you need?</text>
+            <text x="335" y="140" text-anchor="middle" fill="#9e9484" font-family="DM Sans, sans-serif" font-size="8">Explore function · Respect</text>
+            <text x="335" y="155" text-anchor="middle" fill="#9e9484" font-family="DM Sans, sans-serif" font-size="8">Understand its job</text>
+            <text x="335" y="178" text-anchor="middle" fill="#9e9484" font-family="DM Sans, sans-serif" font-size="8">Take over its function</text>
+
+            <!-- Arrow -->
+            <text x="448" y="100" fill="#c9a96e" font-size="22">→</text>
+
+            <!-- ALIGNED STATE -->
+            <rect x="470" y="10" width="160" height="180" rx="4" fill="rgba(143,191,127,0.05)" stroke="#8fbf7f" stroke-width="1.2"/>
+            <text x="550" y="28" text-anchor="middle" fill="#8fbf7f" font-family="DM Sans, sans-serif" font-size="9" font-weight="700">✓ ALIGNED</text>
+            <circle cx="550" cy="80" r="22" fill="rgba(143,191,127,0.15)" stroke="#8fbf7f" stroke-width="1.5"/>
+            <text x="550" y="76" text-anchor="middle" fill="#8fbf7f" font-family="DM Sans, sans-serif" font-size="9" font-weight="600">Adult</text>
+            <text x="550" y="88" text-anchor="middle" fill="#8fbf7f" font-family="DM Sans, sans-serif" font-size="9" font-weight="600">Drives</text>
+            <!-- Safe place for trig self -->
+            <rect x="525" y="115" width="50" height="25" rx="3" fill="rgba(196,145,123,0.08)" stroke="#c4917b" stroke-width="0.8"/>
+            <text x="550" y="131" text-anchor="middle" fill="#c4917b" font-family="DM Sans, sans-serif" font-size="7">Safe Room</text>
+            <text x="550" y="160" text-anchor="middle" fill="#9e9484" font-family="DM Sans, sans-serif" font-size="8">Executive function</text>
+            <text x="550" y="173" text-anchor="middle" fill="#9e9484" font-family="DM Sans, sans-serif" font-size="8">restored. Part steps back.</text>
+          </svg>
+        </div>
+        <div class="ex-section"><div class="ex-section-label">Step-by-Step</div>
+          <ol>
+            <li>Help the client recognise they are triggered (blended with a part taking over executive function).</li>
+            <li>If possible, remove them from the trigger. Go somewhere quiet, listen inside.</li>
+            <li>Get a clear picture of the triggered self. Put it <strong>outside</strong> — over there — separate. They must stay in their adult self.</li>
+            <li>Dialogue from the adult: <em>"Why are you here? What are you experiencing? What are you trying to warn me about? How are you trying to help?"</em></li>
+            <li>Explore: <em>"What do you need from me to let go and align? Comfort? Protection? Firm boundaries? Do I need to take over a job you've been doing?"</em></li>
+            <li>The adult firmly tells the part: <em>"I'm taking over now. You no longer need to do this. Please step back / go to a safe place."</em></li>
+            <li>All parts have wisdom — treat them with respect, even if unskillful.</li>
+            <li>Behavioural rehearsal: imagine the next triggering situation. Pre-negotiate with the part.</li>
+            <li>Start with easier triggers and work up. Be patient — a lifetime of triggering takes time to undo.</li>
+          </ol>
+        </div>
+        <div class="ex-section"><div class="ex-section-label">Expected Outcome</div><p>The client regains executive function. A relationship is established between adult self and triggered part. Over time, triggers lose their power as the adult takes over the part's protective function.</p></div>
+        <div class="tip-box"><strong>⚠️ Facilitator Tips:</strong> The client should NEVER embody a triggered self during this exercise — they must stay adult. With couples, design a safe alliance, then de-trigger one partner while the other observes respectfully. In work settings, de-trigger separately for confidentiality. If multiple selves are triggered (e.g., frightened child behind a fierce protector), de-trigger the hostile one first.</div>
+      </div>
+    </div>
+
+    <!-- EX10: Working with Ghost Roles -->
+    <div class="exercise-card" data-branch="branch6" data-diff="advanced" data-search="ghost roles time spirits identify normalize educate problem out front team allies plan">
+      <div class="ex-header" onclick="toggleCard(this)">
+        <span class="icon">🔧</span>
+        <div class="ex-meta">
+          <h4>Working with Ghost Roles &amp; Time Spirits</h4>
+          <div class="tags">
+            <span style="border-color:var(--branch6); color:var(--branch6)">Ghost Roles</span>
+            <span class="difficulty-tag advanced">Advanced</span>
+            <span>Working with Conflict</span>
+          </div>
+        </div>
+        <span class="toggle">▾</span>
+      </div>
+      <div class="ex-body">
+        <div class="ex-section"><div class="ex-section-label">Purpose</div><p>Surface, name, and exorcise invisible third-party presences (ghosts) or societal forces (time spirits) that haunt the relationship field — transforming them from hidden saboteurs into manageable challenges.</p></div>
+        <div class="ex-visual">
+          <div class="ex-visual-label">▸ Ghost Exorcism — From Hidden Haunting to Teamwork</div>
+          <svg viewBox="0 0 680 220" xmlns="http://www.w3.org/2000/svg">
+            <!-- BEFORE: Ghost hidden -->
+            <rect x="10" y="10" width="200" height="200" rx="5" fill="rgba(155,123,196,0.04)" stroke="#9b7bc4" stroke-width="1.2"/>
+            <text x="110" y="30" text-anchor="middle" fill="#9b7bc4" font-family="DM Sans, sans-serif" font-size="9" font-weight="700">BEFORE: Ghost Invisible</text>
+            <!-- Two partners fighting -->
+            <circle cx="65" cy="100" r="18" fill="rgba(196,80,80,0.12)" stroke="#c45050" stroke-width="1"/>
+            <text x="65" y="104" text-anchor="middle" fill="#c45050" font-family="DM Sans, sans-serif" font-size="8">A</text>
+            <circle cx="155" cy="100" r="18" fill="rgba(196,80,80,0.12)" stroke="#c45050" stroke-width="1"/>
+            <text x="155" y="104" text-anchor="middle" fill="#c45050" font-family="DM Sans, sans-serif" font-size="8">B</text>
+            <!-- Conflict -->
+            <line x1="85" y1="95" x2="135" y2="95" stroke="#c45050" stroke-width="1.5"/>
+            <text x="110" y="90" text-anchor="middle" fill="#c45050" font-family="DM Sans, sans-serif" font-size="11">//</text>
+            <!-- Ghost hovering between (shadowy) -->
+            <circle cx="110" cy="140" r="22" fill="rgba(155,123,196,0.08)" stroke="#9b7bc4" stroke-width="1" stroke-dasharray="4,3"/>
+            <text x="110" y="136" text-anchor="middle" fill="#9b7bc4" font-family="DM Sans, sans-serif" font-size="9">👻</text>
+            <text x="110" y="150" text-anchor="middle" fill="#9b7bc4" font-family="DM Sans, sans-serif" font-size="7">Ghost</text>
+            <text x="110" y="180" text-anchor="middle" fill="#7a7264" font-family="DM Sans, sans-serif" font-size="8">Felt but not named</text>
+            <text x="110" y="193" text-anchor="middle" fill="#7a7264" font-family="DM Sans, sans-serif" font-size="8">Partners fight each other</text>
+
+            <!-- Arrow -->
+            <text x="228" y="110" fill="#c9a96e" font-size="22">→</text>
+
+            <!-- PROCESS: Ghost named & out front -->
+            <rect x="245" y="10" width="190" height="200" rx="5" fill="rgba(201,169,110,0.04)" stroke="#c9a96e" stroke-width="1.2"/>
+            <text x="340" y="30" text-anchor="middle" fill="#c9a96e" font-family="DM Sans, sans-serif" font-size="9" font-weight="700">EXORCISE: Name It, Put It Out</text>
+            <!-- Partners side by side -->
+            <circle cx="300" cy="120" r="16" fill="rgba(143,191,127,0.12)" stroke="#8fbf7f" stroke-width="1"/>
+            <text x="300" y="124" text-anchor="middle" fill="#8fbf7f" font-family="DM Sans, sans-serif" font-size="8">A</text>
+            <circle cx="340" cy="120" r="16" fill="rgba(123,166,196,0.12)" stroke="#7ba6c4" stroke-width="1"/>
+            <text x="340" y="124" text-anchor="middle" fill="#7ba6c4" font-family="DM Sans, sans-serif" font-size="8">B</text>
+            <!-- Ghost out in front -->
+            <circle cx="390" cy="70" r="20" fill="rgba(155,123,196,0.12)" stroke="#9b7bc4" stroke-width="1.5"/>
+            <text x="390" y="66" text-anchor="middle" fill="#9b7bc4" font-family="DM Sans, sans-serif" font-size="10">👻</text>
+            <text x="390" y="80" text-anchor="middle" fill="#9b7bc4" font-family="DM Sans, sans-serif" font-size="7">Named!</text>
+            <!-- Both looking at ghost -->
+            <line x1="310" y1="107" x2="378" y2="85" stroke="#c9a96e" stroke-width="1" stroke-dasharray="3,2"/>
+            <line x1="345" y1="107" x2="382" y2="85" stroke="#c9a96e" stroke-width="1" stroke-dasharray="3,2"/>
+            <text x="340" y="160" text-anchor="middle" fill="#7a7264" font-family="DM Sans, sans-serif" font-size="8">"What's it like now that</text>
+            <text x="340" y="172" text-anchor="middle" fill="#7a7264" font-family="DM Sans, sans-serif" font-size="8">the ghost is out front?"</text>
+            <text x="340" y="196" text-anchor="middle" fill="#8a7448" font-family="DM Sans, sans-serif" font-size="8">TEAM vs. ghost (not A vs. B)</text>
+
+            <!-- Arrow -->
+            <text x="452" y="110" fill="#c9a96e" font-size="22">→</text>
+
+            <!-- AFTER: Allies + Plan -->
+            <rect x="470" y="10" width="200" height="200" rx="5" fill="rgba(143,191,127,0.04)" stroke="#8fbf7f" stroke-width="1.2"/>
+            <text x="570" y="30" text-anchor="middle" fill="#8fbf7f" font-family="DM Sans, sans-serif" font-size="9" font-weight="700">AFTER: Allies &amp; Plan</text>
+            <!-- Partners united -->
+            <circle cx="530" cy="90" r="15" fill="rgba(143,191,127,0.15)" stroke="#8fbf7f" stroke-width="1"/>
+            <text x="530" y="94" text-anchor="middle" fill="#8fbf7f" font-family="DM Sans, sans-serif" font-size="8">A</text>
+            <circle cx="565" cy="90" r="15" fill="rgba(123,166,196,0.15)" stroke="#7ba6c4" stroke-width="1"/>
+            <text x="565" y="94" text-anchor="middle" fill="#7ba6c4" font-family="DM Sans, sans-serif" font-size="8">B</text>
+            <!-- Bond line -->
+            <line x1="546" y1="90" x2="550" y2="90" stroke="#c9a96e" stroke-width="2.5"/>
+            <!-- Ally star -->
+            <text x="610" y="75" fill="#c9a96e" font-size="16">⭐</text>
+            <text x="620" y="95" text-anchor="middle" fill="#c9a96e" font-family="DM Sans, sans-serif" font-size="7">Ally</text>
+            <!-- Ghost diminished -->
+            <circle cx="548" cy="140" r="12" fill="rgba(155,123,196,0.06)" stroke="#9b7bc4" stroke-width="0.8" stroke-dasharray="3,3"/>
+            <text x="548" y="144" text-anchor="middle" fill="#7a7264" font-family="DM Sans, sans-serif" font-size="7">👻</text>
+            <text x="570" y="170" text-anchor="middle" fill="#7a7264" font-family="DM Sans, sans-serif" font-size="8">Ghost diminished</text>
+            <text x="570" y="183" text-anchor="middle" fill="#7a7264" font-family="DM Sans, sans-serif" font-size="8">Plan if it returns</text>
+            <text x="570" y="198" text-anchor="middle" fill="#8fbf7f" font-family="DM Sans, sans-serif" font-size="8" font-weight="600">Freedom restored</text>
+          </svg>
+        </div>
+        <div class="ex-section"><div class="ex-section-label">Step-by-Step</div>
+          <ol>
+            <li>Identify that a ghost or time spirit is operating. Look for unspoken tensions, disproportionate emotional reactions, or repeating patterns with no visible cause.</li>
+            <li>Educate and normalise: <em>"It's completely normal for relationships to be haunted by presences from the past or by cultural forces. Let's name what's here."</em></li>
+            <li>Explore its impact on the system. Get it "out in front" (Problem Out in Front). Ask: <em>"What does it feel like now that the ghost is out in front?"</em></li>
+            <li>Now the system is a team facing a common challenge. <em>"How do you want to wrestle with this ghost together?"</em></li>
+            <li>Call in allies (positive secret selves, positive ghosts, future selves) to support them.</li>
+            <li>Create a plan for what to do if/when the ghost returns.</li>
+          </ol>
+        </div>
+        <div class="ex-section"><div class="ex-section-label">Expected Outcome</div><p>The unnamed becomes named. The system experiences relief as the elephant in the room is finally visible. Partners become allies against the ghost rather than adversaries unconsciously enacting it. A plan provides ongoing resilience.</p></div>
+        <div class="tip-box"><strong>⚠️ Facilitator Tips:</strong> Ghosts can be positive too — a supportive grandmother's memory, a beloved team legacy. Don't assume all ghosts are negative. Time spirits carry immense cultural weight — handle with reverence and Deep Democracy. When working with biracial/minority partnerships, be prepared for both personal ghosts AND cultural time spirits simultaneously.</div>
+      </div>
+    </div>
+
+    <!-- EX11: Essence Lands with Aspects -->
+    <div class="exercise-card" data-branch="branch5" data-diff="advanced" data-search="essence lands aspects secret selves dance pair relationship potential">
+      <div class="ex-header" onclick="toggleCard(this)">
+        <span class="icon">🔧</span>
+        <div class="ex-meta">
+          <h4>Coaching Relationship Potential in Secret Selves (Essence Lands)</h4>
+          <div class="tags">
+            <span style="border-color:var(--branch5); color:var(--branch5)">Secret Roles</span>
+            <span class="difficulty-tag advanced">Advanced</span>
+            <span>Revealing the System</span>
+          </div>
+        </div>
+        <span class="toggle">▾</span>
+      </div>
+      <div class="ex-body">
+        <div class="ex-section"><div class="ex-section-label">Purpose</div><p>Open a dream door to relationship possibilities by having partners' secret selves meet and co-create something unique together — increasing range and positivity.</p></div>
+        <div class="ex-visual">
+          <div class="ex-visual-label">▸ The Essence Dance — Two Secret Selves Co-Create</div>
+          <svg viewBox="0 0 580 240" xmlns="http://www.w3.org/2000/svg">
+            <!-- Partner A's secret self -->
+            <circle cx="100" cy="120" r="50" fill="rgba(196,145,123,0.06)" stroke="#c4917b" stroke-width="1.2"/>
+            <text x="100" y="105" text-anchor="middle" fill="#c4917b" font-family="Cormorant Garamond, serif" font-size="13" font-weight="600">A's Secret</text>
+            <text x="100" y="122" text-anchor="middle" fill="#c4917b" font-family="Cormorant Garamond, serif" font-size="13" font-weight="600">Self</text>
+            <text x="100" y="140" text-anchor="middle" fill="#7a7264" font-family="DM Sans, sans-serif" font-size="8">e.g. Playful Child</text>
+            <text x="100" y="180" text-anchor="middle" fill="#9e9484" font-family="DM Sans, sans-serif" font-size="9">① Identify</text>
+
+            <!-- Partner B's secret self -->
+            <circle cx="480" cy="120" r="50" fill="rgba(123,166,196,0.06)" stroke="#7ba6c4" stroke-width="1.2"/>
+            <text x="480" y="105" text-anchor="middle" fill="#7ba6c4" font-family="Cormorant Garamond, serif" font-size="13" font-weight="600">B's Secret</text>
+            <text x="480" y="122" text-anchor="middle" fill="#7ba6c4" font-family="Cormorant Garamond, serif" font-size="13" font-weight="600">Self</text>
+            <text x="480" y="140" text-anchor="middle" fill="#7a7264" font-family="DM Sans, sans-serif" font-size="8">e.g. Wise Elder</text>
+            <text x="480" y="180" text-anchor="middle" fill="#9e9484" font-family="DM Sans, sans-serif" font-size="9">① Identify</text>
+
+            <!-- Lands Work arrows (visit each other) -->
+            <path d="M155,100 C220,65 360,65 425,100" fill="none" stroke="#c9a96e" stroke-width="1.2" stroke-dasharray="5,3"/>
+            <text x="290" y="72" text-anchor="middle" fill="#8a7448" font-family="DM Sans, sans-serif" font-size="8">② Lands Work — visit each other's aspect</text>
+            <path d="M155,140 C220,175 360,175 425,140" fill="none" stroke="#c9a96e" stroke-width="1.2" stroke-dasharray="5,3"/>
+            <text x="290" y="175" text-anchor="middle" fill="#8a7448" font-family="DM Sans, sans-serif" font-size="8">Accept influence · Don't give up self</text>
+
+            <!-- Central Our Land / Essence Dance -->
+            <circle cx="290" cy="120" r="42" fill="rgba(201,169,110,0.1)" stroke="#c9a96e" stroke-width="2"/>
+            <text x="290" y="108" text-anchor="middle" fill="#c9a96e" font-family="Cormorant Garamond, serif" font-size="13" font-weight="700">Essence</text>
+            <text x="290" y="126" text-anchor="middle" fill="#c9a96e" font-family="Cormorant Garamond, serif" font-size="13" font-weight="700">Dance</text>
+            <text x="290" y="143" text-anchor="middle" fill="#9e9484" font-family="DM Sans, sans-serif" font-size="8">③ Co-create</text>
+
+            <!-- Forward action -->
+            <text x="290" y="198" text-anchor="middle" fill="#8fbf7f" font-family="DM Sans, sans-serif" font-size="10" font-weight="600">④ Forward Action</text>
+            <text x="290" y="215" text-anchor="middle" fill="#7a7264" font-family="DM Sans, sans-serif" font-size="9">How does this live in the relationship from now on?</text>
+            <text x="290" y="233" text-anchor="middle" fill="#8a7448" font-family="DM Sans, sans-serif" font-size="8" font-style="italic">Common movement · shared expression · touchstone for the pair</text>
+          </svg>
+        </div>
+        <div class="ex-section"><div class="ex-section-label">Step-by-Step</div>
+          <ol>
+            <li>Briefly identify the secret self of each partner.</li>
+            <li>Do Lands Work with the secret selves: each partner tries on being their secret self. Have the Secret Self "invite" the partner in. Go for essence with a light touch.</li>
+            <li>Now that these selves know each other, what would they create together? Find a common movement, expression, or "essence dance" unique to this pair — accepting influence while not giving up self.</li>
+            <li>Forward the action: How might this live in their relationship from here on?</li>
+          </ol>
+        </div>
+        <div class="ex-section"><div class="ex-section-label">Expected Outcome</div><p>A new relational possibility neither partner could have accessed alone. A shared embodied experience (the "essence dance") that can be recalled as a touchstone. Increased positivity and creative range in the relationship.</p></div>
+        <div class="tip-box"><strong>⚠️ Facilitator Tips:</strong> Our Land here is an "essence dance" — it's about accepting influence while not giving up self. Keep it light and playful. Aspects can be shy; sometimes you need to coax them out.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ====== JAVASCRIPT ====== -->
+<script>
+// Nav switching
+document.querySelectorAll('.nav-pills a').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    document.querySelectorAll('.nav-pills a').forEach(x => x.classList.remove('active'));
+    a.classList.add('active');
+    document.querySelectorAll('.pillar').forEach(p => p.classList.remove('active'));
+    document.getElementById(a.dataset.pillar).classList.add('active');
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+});
+
+// Toggle cards
+function toggleCard(header) {
+  const card = header.closest('.concept-card, .exercise-card');
+  card.classList.toggle('open');
+}
+
+// Concept filters
+document.querySelectorAll('#conceptFilters .filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#conceptFilters .filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const f = btn.dataset.filter;
+    document.querySelectorAll('#conceptCards .concept-card').forEach(c => {
+      c.style.display = (f === 'all' || c.dataset.branch === f) ? '' : 'none';
+    });
+  });
+});
+
+// Exercise filters
+let activeBranch = 'all', activeDiff = 'all';
+function filterExercises() {
+  document.querySelectorAll('#exerciseCards .exercise-card').forEach(c => {
+    const bMatch = activeBranch === 'all' || c.dataset.branch === activeBranch;
+    const dMatch = activeDiff === 'all' || c.dataset.diff === activeDiff;
+    c.style.display = (bMatch && dMatch) ? '' : 'none';
+  });
+}
+document.querySelectorAll('#exerciseFilters .filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#exerciseFilters .filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeBranch = btn.dataset.filter;
+    filterExercises();
+  });
+});
+document.querySelectorAll('#difficultyFilters .filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#difficultyFilters .filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeDiff = btn.dataset.filter;
+    filterExercises();
+  });
+});
+
+// Search
+document.getElementById('globalSearch').addEventListener('input', function() {
+  const q = this.value.toLowerCase().trim();
+  if (!q) {
+    document.querySelectorAll('.concept-card, .exercise-card').forEach(c => c.style.display = '');
+    return;
+  }
+  // Show the active pillar's cards
+  const activePillar = document.querySelector('.pillar.active');
+  activePillar.querySelectorAll('.concept-card, .exercise-card').forEach(c => {
+    const text = (c.dataset.search || '') + ' ' + c.textContent.toLowerCase();
+    c.style.display = text.includes(q) ? '' : 'none';
+  });
+});
+</script>
+</body>
+</html>
